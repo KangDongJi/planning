@@ -6,9 +6,9 @@
 - 문서 상태: 확정
 - 적용 범위: 프로젝트 산출물과 공통 운영 구조
 - 담당: PM 팀장
-- 마지막 확인일: 2026-10-11
-- 확인 기준: 2026-10-11 작업 트리의 W-006·W-007·W-008·W-009 문서 반영; 미변경 항목은 각 행 기준 유지
-- 관련 작업 묶음: [W-009](../work/w-009-initial-idea-interview.md), [W-008](../work/w-008-prompt-scope-and-late-results.md), [W-007](../work/w-007-operating-contract-alignment.md), [W-003](../work/w-003-wiki-index-management.md), [W-006](../work/w-006-integrated-agent-operations.md)
+- 마지막 확인일: 2026-10-12
+- 확인 기준: 2026-10-12 작업 트리의 W-011 문서 반영; 미변경 항목은 각 행 기준 유지
+- 관련 작업 묶음: [W-011](../work/w-011-design-skill-selection.md), [W-009](../work/w-009-initial-idea-interview.md), [W-008](../work/w-008-prompt-scope-and-late-results.md), [W-007](../work/w-007-operating-contract-alignment.md), [W-003](../work/w-003-wiki-index-management.md), [W-006](../work/w-006-integrated-agent-operations.md)
 - 관리 기준: [문서 작성 규칙의 위키 반영](../planning/documentation-rules.md#위키-반영)
 
 이 문서는 탐색 인덱스다. 상세 내용과 변경 이력을 복제하지 않고 현재 기준 문서와 근거 위치를 연결한다. 초안·보류·미검증 상태는 확정된 지식과 구분한다.
@@ -31,10 +31,10 @@
 
 | 문서 | 상태 | 적용 범위 | 담당 | 마지막 확인일 | 기준 버전·확인 기준 | 관련 작업·기능 |
 |---|---|---|---|---|---|---|
-| [역할 구조](../planning/role-structure.md) | 확정 | 역할·승인·인계·검토·완료 게이트 | PM 팀장 | 2026-10-11 | 2026-10-11 작업 트리 | [W-004](../work/w-004-traceability-wiki-handoff.md) · 기능 ID 적용 제외 · [W-006](../work/w-006-integrated-agent-operations.md) · [W-007](../work/w-007-operating-contract-alignment.md) · [W-008](../work/w-008-prompt-scope-and-late-results.md) · [W-009](../work/w-009-initial-idea-interview.md) |
+| [역할 구조](../planning/role-structure.md) | 확정 | 역할·승인·인계·검토·완료 게이트 | PM 팀장 | 2026-10-12 | W-011 작업 트리 | [W-004](../work/w-004-traceability-wiki-handoff.md) · 기능 ID 적용 제외 · [W-006](../work/w-006-integrated-agent-operations.md) · [W-007](../work/w-007-operating-contract-alignment.md) · [W-008](../work/w-008-prompt-scope-and-late-results.md) · [W-009](../work/w-009-initial-idea-interview.md) · [W-011](../work/w-011-design-skill-selection.md) |
 | [문서 작성 규칙](../planning/documentation-rules.md) | 확정 | 문서 배치·추적·작업·이력·위키 관리 | PM 팀장 | 2026-10-11 | 2026-10-11 작업 트리 | W-003 · 기능 ID 적용 제외 · [W-006](../work/w-006-integrated-agent-operations.md) |
 | [실행 플레이북](../development/execution-playbook-design.md) | 확정 | 기획·개발·QA·릴리스 준비 실행 흐름 | PM 팀장 | 2026-10-11 | 2026-10-11 작업 트리 | [W-004](../work/w-004-traceability-wiki-handoff.md) · 기능 ID 적용 제외 · [W-006](../work/w-006-integrated-agent-operations.md) · [W-007](../work/w-007-operating-contract-alignment.md) · [W-009](../work/w-009-initial-idea-interview.md) |
-| [작업 목록](../work/index.md) | 확정 | 반복 작업의 상태와 산출물 탐색 | PM 팀장 | 2026-10-11 | 2026-10-11 작업 트리 | [W-004](../work/w-004-traceability-wiki-handoff.md) · 기능 ID 적용 제외 · [W-006](../work/w-006-integrated-agent-operations.md) · [W-007](../work/w-007-operating-contract-alignment.md) · [W-008](../work/w-008-prompt-scope-and-late-results.md) · [W-009](../work/w-009-initial-idea-interview.md) |
+| [작업 목록](../work/index.md) | 확정 | 반복 작업의 상태와 산출물 탐색 | PM 팀장 | 2026-10-12 | W-011 작업 트리 | [W-004](../work/w-004-traceability-wiki-handoff.md) · 기능 ID 적용 제외 · [W-006](../work/w-006-integrated-agent-operations.md) · [W-007](../work/w-007-operating-contract-alignment.md) · [W-008](../work/w-008-prompt-scope-and-late-results.md) · [W-009](../work/w-009-initial-idea-interview.md) · [W-011](../work/w-011-design-skill-selection.md) |
 | [운영 문서 정합성 검증기](../development/operating-doc-validator-spec.md) | 확정 | 필수 구조·Markdown 링크·작업 인덱스 로컬 검사 | 개발 팀장 | 2026-09-23 | 2026-09-23 작업 트리 · [TR-004](../test/test-results.md) | [W-005](../work/w-005-operating-doc-validator-pilot.md) · F-001 |
 | [QA 스킬](../../.agents/skills/verify-user-flow/SKILL.md) | 확정 | QA 시나리오·실행과 승인 유지 조건 | 테스트 팀장 | 2026-10-11 | W-007 작업 트리 · 구조·문서상 판단 확인 | [W-007](../work/w-007-operating-contract-alignment.md) · 기능 ID 적용 제외 |
 | [라우팅 스킬](../../.agents/skills/route-project-work/SKILL.md) | 확정 | 작업 분류와 협업·모델·현황 연결 계획 | PM 팀장 | 2026-10-11 | W-007 작업 트리 · 구조·문서상 판단 확인 | [W-007](../work/w-007-operating-contract-alignment.md) · 기능 ID 적용 제외 · [W-009](../work/w-009-initial-idea-interview.md) |
