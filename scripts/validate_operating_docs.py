@@ -13,6 +13,12 @@ from typing import Callable, Iterable, Sequence
 from urllib.parse import unquote, urlsplit
 
 
+if __package__:
+    from .validate_role_bundle import REQUIRED_SKILLS, check_bundle
+else:
+    from validate_role_bundle import REQUIRED_SKILLS, check_bundle
+
+
 REQUIRED_FILES = (
     "AGENTS.md",
     "docs/product-planning.md",
@@ -22,15 +28,6 @@ REQUIRED_FILES = (
     "docs/development/execution-playbook-design.md",
     "docs/wiki/index.md",
     "docs/work/index.md",
-)
-REQUIRED_SKILLS = (
-    "prepare-release",
-    "review-code-change",
-    "review-engineering-plan",
-    "review-operating-structure",
-    "review-product-direction",
-    "route-project-work",
-    "verify-user-flow",
 )
 ALLOWED_PLANNING_ENTRIES = {
     "documentation-rules.md",
@@ -131,6 +128,10 @@ def check_required_layout(root: Path) -> list[Finding]:
         if not (root / relative).is_file():
             findings.append(Finding("required-layout", relative, "필수 스킬 파일이 없습니다"))
     return findings
+
+
+def check_role_bundle(root: Path) -> list[Finding]:
+    return [Finding("role-bundle", str(path), message) for path, message in check_bundle(root)]
 
 
 def check_planning_scope(root: Path) -> list[Finding]:
@@ -237,6 +238,7 @@ def check_work_index(root: Path) -> list[Finding]:
 Check = tuple[str, Callable[[Path], list[Finding]]]
 CHECKS: tuple[Check, ...] = (
     ("required-layout", check_required_layout),
+    ("role-bundle", check_role_bundle),
     ("planning-scope", check_planning_scope),
     ("markdown-links", check_markdown_links),
     ("work-index", check_work_index),

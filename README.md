@@ -13,8 +13,11 @@
 
 ```text
 AGENTS.md
+CLAUDE.md                       # @AGENTS.md
+.claude/skills                   # 상대 링크 → ../.agents/skills
+scripts/validate_role_bundle.py  # 플레이북 스킬 목록·배정 양식·CLI 진입점 검사
 README.md
-.agents/skills/                 # 스킬 7개, 각 SKILL.md와 agents/openai.yaml
+.agents/skills/                 # 공통 스킬 8개와 각 스킬이 참조하는 파일
 docs/
   product-planning.md           # 새 프로젝트용 미작성 초안
   planning/
@@ -33,7 +36,7 @@ docs/
 
 ## 새 프로젝트에서 사용
 
-1. 새 프로젝트 루트에 `AGENTS.md`, `.agents/skills/`, `docs/planning/`의 3개 공통 문서와 `docs/development/execution-playbook-design.md`를 복사한다. 숨김 폴더 `.agents`도 포함한다.
+1. 새 프로젝트 루트에 `AGENTS.md`, `.agents/skills/`, `docs/planning/`의 3개 공통 문서와 `docs/development/execution-playbook-design.md`를 복사한다. 숨김 폴더 `.agents`, `CLAUDE.md`, `.claude/skills` 상대 링크, `scripts/validate_role_bundle.py`도 포함한다.
 2. `docs/planning/product-planning-template.md`를 `docs/product-planning.md`로 복사하고 실제 프로젝트의 목표·범위·요구사항·완료 기준으로 채운다. 이 초안은 승인된 제품 기획서가 아니다.
 3. `docs/wiki/index.md`는 새 프로젝트의 현재 기준 문서를 연결하는 빈 탐색 인덱스로 초기화하고, `docs/work/index.md`는 빈 작업 목록으로 초기화한다. `docs/history/common-structure-history.md`에는 원본 위치·버전 또는 확인일·적용 범위만 새 프로젝트의 최초 기록으로 남긴다. 이 저장소의 위키 링크, `W-` 항목, 승인·작업·검증 이력은 복사하지 않는다.
 4. 이관된 자료가 있으면 필요한 기획·조사·설계·검증 근거를 연결하고, 과거 사실과 현재 승인 범위를 구분한다.
@@ -41,13 +44,20 @@ docs/
 6. 새 프로젝트에서 역할 호출, 기준 문서 참조, 스킬 발견과 대표 요청 처리 방식을 확인한다.
 7. 준비가 끝나면 승인된 범위의 실제 작업을 시작한다.
 
-이미 이관된 프로젝트에는 기존 `AGENTS.md`·기획서·동일 이름 스킬을 덮어쓰지 않는다. 비교 후 공통 규칙과 누락 항목만 통합하며 `docs/product-planning.md`는 기존 기획서를 유지한다. 현재 저장소의 `docs/wiki/`, `docs/work/`, `docs/history/`는 프로젝트별 기록이므로 배포 대상이 아니라 참고 근거다.
+이미 이관된 프로젝트에는 기존 `AGENTS.md`·기획서·동일 이름 스킬을 덮어쓰지 않는다. 비교 후 공통 규칙과 누락 항목만 통합하며 `docs/product-planning.md`는 기존 기획서를 유지한다. 현재 저장소의 위키·작업·이력은 프로젝트별로 관리한다. 새 프로젝트는 자체 기준 문서와 현재 인계를 사용한다. 이력 조회는 경위 확인이나 버전 비교를 요청한 범위에 한한다.
 
 호출명을 바꾸려면 docs/planning/role-structure.md의 역할 목록에서 변경한다. 책임·절차는 직책명으로 유지한다. 사용자 전역 도구·플러그인·스킬은 이 묶음에 포함되지 않으므로 대상 환경에서 가용성을 확인한다.
 
+### 역할 문서와 스킬을 함께 적용할 때
+
+- [ ] 기존 역할 문서의 프로젝트 전용 설정을 프로젝트 운영 지침에 보존하고 공통 책임·승인·완료 기준과 대조한다.
+- [ ] 역할 문서의 배정 안내, 배정 스킬과 공통 배정 조건·모델 전환 자료, 승인된 문서 반영 스킬, PM·기획·리서치·디자인·개발·테스트 양식, 실행 플레이북의 선택 안내를 함께 반영한다.
+- [ ] Codex와 Antigravity CLI의 `AGENTS.md`·`.agents/skills/`를 확인한다. Claude Code에는 `@AGENTS.md`를 가져오는 `CLAUDE.md`와 `../.agents/skills`를 가리키는 `.claude/skills` 상대 링크를 제공한다. 기존 개별 설정은 보존한다. [Claude Code 지침 가져오기](https://code.claude.com/docs/en/memory) · [Antigravity의 프로젝트 검색 경로](https://antigravity.google/docs/customization-discovery/)
+- [ ] 프로젝트 루트에서 `python3 scripts/validate_role_bundle.py .`를 실행하고 기존 역할을 하나 지정해 해당 양식으로 배정되는지 확인한다. 결과와 남은 적용 범위를 프로젝트의 공통 구조 이력에 기록한다.
+
 ## 시작 요청 예시
 
-> PM 팀장, 이 프로젝트의 AGENTS.md와 기획서, 이관 자료를 확인해줘. 운영 문서·스킬의 누락과 충돌을 검토하고 다음 작업을 정리해줘. 아직 구현은 시작하지 마.
+> PM 팀장, 공통 역할 문서와 스킬에서 빠지거나 충돌하는 운영 지침을 찾아줘. 현재 기준으로 다음 작업을 정리해줘.
 
 ## 협업·모델 선택·진행 현황 적용
 
@@ -61,7 +71,7 @@ docs/
 
 ## 로컬 정합성 검사
 
-Python 3 표준 라이브러리만 사용하는 [운영 문서 정합성 검증기](scripts/validate_operating_docs.py)로 필수 문서·스킬, Markdown 링크·앵커, 작업 인덱스와 `docs/planning/` 보호 범위를 확인한다.
+Python 3 표준 라이브러리만 사용하는 [운영 문서 정합성 검증기](scripts/validate_operating_docs.py)로 필수 문서·스킬과 플레이북 목록, 역할 양식과 CLI 진입점, Markdown 링크·앵커, 작업 인덱스와 `docs/planning/` 보호 범위를 확인한다.
 
 ```bash
 python3 scripts/validate_operating_docs.py .
@@ -71,4 +81,4 @@ python3 scripts/validate_operating_docs.py .
 
 ## 유지 관리
 
-현재 기준은 [위키 인덱스](docs/wiki/index.md)와 이 README에서 연결된 운영 문서에서 확인한다. 과거 변경 내역은 [공통 구조 변경 이력](docs/history/common-structure-history.md)을 필요할 때만 확인한다. 다른 프로젝트에는 현재 기준과 빈 위키·작업 기록만 적용하며 이 저장소의 승인·작업·검증 이력을 복사하지 않는다.
+현재 기준은 [위키 인덱스](docs/wiki/index.md)와 이 README에서 연결된 운영 문서에서 확인한다. 사용자가 과거 변경 경위를 요청한 경우에만 [공통 구조 변경 이력](docs/history/common-structure-history.md)에서 해당 범위를 확인한다. 다른 프로젝트에는 현재 기준과 빈 위키·작업 기록만 적용하며 이 저장소의 승인·작업·검증 이력을 복사하지 않는다.

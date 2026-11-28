@@ -14,7 +14,7 @@
 
 - 문서 상태: 확정
 - 작업 상태: 완료
-- 산출물: [협업 규칙](../planning/role-structure.md#에이전트와-채팅-간-협업), [공통 프롬프트](../planning/role-structure.md#공통-프롬프트-템플릿)
+- 산출물: [협업 규칙](../planning/role-structure.md#에이전트와-채팅-간-협업), [공통 배정 조건](../../.agents/skills/route-project-work/references/assignment-conditions.md)
 - 변경: 작업 유형·승인 근거에 따라 수행·제외 범위와 산출물·완료 기준을 작성하도록 공통 템플릿을 보완했다. 변경·취소 통지, 늦은 결과의 현재 요청 대조와 채택, 이미 발생한 변경의 확인·복구 기준을 추가했다.
 - 문서상 처리 판단: 아래 조건을 지침에 대입해 자체 확인했다. 실제 에이전트·외부 실행 결과가 아니다.
 

@@ -14,7 +14,7 @@
 
 - 문서 상태: 확정
 - 작업 상태: 완료
-- 산출물: [제품 방향 검토](../../.agents/skills/review-product-direction/SKILL.md#초기-아이디어-인터뷰), [라우팅](../../.agents/skills/route-project-work/SKILL.md#플레이북-매핑), [역할 구조](../planning/role-structure.md#기획-팀장-템플릿), [PB-02](../development/execution-playbook-design.md#초기-아이디어-인터뷰)
+- 산출물: [제품 방향 검토](../../.agents/skills/review-product-direction/SKILL.md#초기-아이디어-인터뷰), [라우팅](../../.agents/skills/route-project-work/SKILL.md#플레이북-매핑), [기획 배정 양식](../../.agents/skills/route-project-work/references/planning.md), [PB-02](../development/execution-playbook-design.md#초기-아이디어-인터뷰)
 - 변경: 기존 제품 방향 검토에 초기 아이디어 인터뷰 모드를 추가했다. 한 번에 핵심 질문 하나, 답변 기반 후속 질문, 사례·대안·문제·가정 탐색과 종료 요약 기준을 연결했다. 일반 검토의 최소 질문 원칙과 인터뷰의 탐색 질문을 구분하고 초기 문서 부재가 인터뷰 착수를 막지 않도록 했다.
 - 적용 스킬: `skill-creator`; 기존 스킬의 좁은 갱신으로 신규 스킬·파일 구조·UI 메타데이터 추가는 적용 제외
 - 최초 문서상 자체 점검: 초기 문서가 없는 아이디어는 원문에서 시작; 추상 답변은 사례 질문; 모르는 답변은 미정으로 남김; 이미 답한 내용은 반복 질문 제외; 일반 기능 검토는 인터뷰로 강제 전환하지 않음; 답변·요약 확인은 구현 승인으로 취급하지 않음. 정리 요청의 처리는 아래 후속 검증 보완 기준을 따른다.
