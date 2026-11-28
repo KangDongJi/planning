@@ -36,7 +36,13 @@ docs/
 
 ## 새 프로젝트에서 사용
 
-1. 새 프로젝트 루트에 `AGENTS.md`, `.agents/skills/`, `docs/planning/`의 3개 공통 문서와 `docs/development/execution-playbook-design.md`를 복사한다. 숨김 폴더 `.agents`, `CLAUDE.md`, `.claude/skills` 상대 링크, `scripts/validate_role_bundle.py`도 포함한다.
+1. 새 프로젝트 루트에 `AGENTS.md`, `.agents/skills/`, `docs/planning/`의 3개 공통 문서와 `docs/development/execution-playbook-design.md`를 복사한다. 숨김 폴더 `.agents`, `CLAUDE.md`, `.claude/skills` 상대 링크, `scripts/validate_role_bundle.py`도 포함한다. 링크가 없으면 새 프로젝트 루트에서 만든다.
+
+   ```bash
+   mkdir -p .claude && ln -s ../.agents/skills .claude/skills
+   ```
+
+   `.claude/skills`가 이미 실제 폴더이면 지우지 않는다. 복사 도구가 링크를 폴더로 바꾼 사본인지, 프로젝트 전용 스킬이 들어 있는지 먼저 확인한다. 전용 스킬은 `.agents/skills/`로 옮긴 뒤 폴더를 링크로 바꾼다.
 2. `docs/planning/product-planning-template.md`를 `docs/product-planning.md`로 복사하고 실제 프로젝트의 목표·범위·요구사항·완료 기준으로 채운다. 이 초안은 승인된 제품 기획서가 아니다.
 3. `docs/wiki/index.md`는 새 프로젝트의 현재 기준 문서를 연결하는 빈 탐색 인덱스로 초기화하고, `docs/work/index.md`는 빈 작업 목록으로 초기화한다. `docs/history/common-structure-history.md`에는 원본 위치·버전 또는 확인일·적용 범위만 새 프로젝트의 최초 기록으로 남긴다. 이 저장소의 위키 링크, `W-` 항목, 승인·작업·검증 이력은 복사하지 않는다.
 4. 이관된 자료가 있으면 필요한 기획·조사·설계·검증 근거를 연결하고, 과거 사실과 현재 승인 범위를 구분한다.
@@ -52,7 +58,7 @@ docs/
 
 - [ ] 기존 역할 문서의 프로젝트 전용 설정을 프로젝트 운영 지침에 보존하고 공통 책임·승인·완료 기준과 대조한다.
 - [ ] 역할 문서의 배정 안내, 배정 스킬과 공통 배정 조건·모델 전환 자료, 승인된 문서 반영 스킬, PM·기획·리서치·디자인·개발·테스트 양식, 실행 플레이북의 선택 안내를 함께 반영한다.
-- [ ] Codex와 Antigravity CLI의 `AGENTS.md`·`.agents/skills/`를 확인한다. Claude Code에는 `@AGENTS.md`를 가져오는 `CLAUDE.md`와 `../.agents/skills`를 가리키는 `.claude/skills` 상대 링크를 제공한다. 기존 개별 설정은 보존한다. [Claude Code 지침 가져오기](https://code.claude.com/docs/en/memory) · [Antigravity의 프로젝트 검색 경로](https://antigravity.google/docs/customization-discovery/)
+- [ ] Codex와 Antigravity CLI의 `AGENTS.md`·`.agents/skills/`를 확인한다. Claude Code에는 `@AGENTS.md`를 가져오는 `CLAUDE.md`와 `../.agents/skills`를 가리키는 `.claude/skills` 상대 링크를 제공한다. 기존 개별 설정은 보존한다. 링크는 반드시 상대 경로로 만들고, Claude Code 개인 설정 `.claude/settings.local.json`은 `.gitignore`에 넣는다. 각 스킬의 `agents/openai.yaml`은 Codex 전용 선택 메타데이터라 다른 도구에는 영향이 없다. Windows는 심볼릭 링크 지원이 환경마다 달라 검증 대상에서 제외한다. [Claude Code 지침 가져오기](https://code.claude.com/docs/en/memory) · [Antigravity의 프로젝트 검색 경로](https://antigravity.google/docs/customization-discovery/)
 - [ ] 프로젝트 루트에서 `python3 scripts/validate_role_bundle.py .`를 실행하고 기존 역할을 하나 지정해 해당 양식으로 배정되는지 확인한다. 결과와 남은 적용 범위를 프로젝트의 공통 구조 이력에 기록한다.
 
 ## 시작 요청 예시

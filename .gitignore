@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.py[cod]
+
+# Claude Code 개인 설정
+.claude/settings.local.json

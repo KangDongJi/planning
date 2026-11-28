@@ -149,6 +149,48 @@ class OperatingDocValidatorScenarioTests(unittest.TestCase):
             self.assertIn("배정 스킬의 역할별 배정문", result.stdout)
             self.assertIn(".claude/skills", result.stdout)
 
+    def test_skill_bridge_failures_report_distinct_reasons(self):
+        cases = (
+            ("missing", "Claude Code용 스킬 링크가 없습니다"),
+            ("directory", "심볼릭 링크가 아닙니다"),
+            ("absolute", "절대 경로 링크는 다른 위치로 복제하면 깨집니다"),
+            ("wrong target", "프로젝트 스킬 원본 .agents/skills를 가리키지 않습니다"),
+            ("dangling", "프로젝트 스킬 원본 .agents/skills를 가리키지 않습니다"),
+        )
+        for layout, message in cases:
+            with self.subTest(layout=layout), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                build_valid_repository(root)
+                bridge = root / ".claude/skills"
+                bridge.unlink()
+                if layout == "directory":
+                    bridge.mkdir()
+                elif layout == "absolute":
+                    bridge.symlink_to((root / ".agents/skills").resolve(), target_is_directory=True)
+                elif layout == "wrong target":
+                    bridge.symlink_to("../.agents", target_is_directory=True)
+                elif layout == "dangling":
+                    bridge.symlink_to("../.agents/missing", target_is_directory=True)
+
+                result = run_validator(root)
+
+                self.assertEqual(1, result.returncode, result.stdout)
+                self.assertIn(message, result.stdout)
+                self.assertIn("FAILED: 1개 정합성 오류", result.stdout)
+
+    def test_skill_bridge_accepts_symlinked_shared_skills(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            root.mkdir()
+            build_valid_repository(root)
+            shared = Path(directory) / "shared-skills"
+            (root / ".agents/skills").rename(shared)
+            (root / ".agents/skills").symlink_to(shared, target_is_directory=True)
+
+            result = run_validator(root)
+
+            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
     def test_broken_repository_returns_failure_with_reasons(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

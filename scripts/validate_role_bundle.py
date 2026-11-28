@@ -1,6 +1,7 @@
 """Check the shared skill catalog, role assignment forms and CLI entry points."""
 
 import argparse
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -142,11 +143,27 @@ def check_bundle(root):
         problems.append((Path("AGENTS.md"), "공통 운영 지침이 없습니다."))
     if "@AGENTS.md" not in instructions(root / "CLAUDE.md"):
         problems.append((Path("CLAUDE.md"), "공통 운영 지침을 가져오는 @AGENTS.md가 없습니다."))
-    skills = root / ".agents/skills"
-    bridge = root / ".claude/skills"
-    if not bridge.is_dir() or not skills.is_dir() or not bridge.samefile(skills):
-        problems.append((Path(".claude/skills"), "프로젝트 스킬 원본 .agents/skills로 연결하세요."))
+    problems.extend(check_skill_bridge(root))
     return problems
+
+
+def check_skill_bridge(root):
+    """Check that .claude/skills is a relative symlink to the shared .agents/skills."""
+    bridge_path = Path(".claude/skills")
+    skills = root / ".agents/skills"
+    bridge = root / bridge_path
+    fix = "`mkdir -p .claude && ln -s ../.agents/skills .claude/skills`로 만드세요."
+    if not bridge.is_symlink():
+        if bridge.exists():
+            return [(bridge_path, f"심볼릭 링크가 아닙니다. 안의 프로젝트 전용 스킬을 .agents/skills로 옮긴 뒤 {fix}")]
+        return [(bridge_path, f"Claude Code용 스킬 링크가 없습니다. {fix}")]
+    if Path(os.readlink(bridge)).is_absolute():
+        return [(bridge_path, f"절대 경로 링크는 다른 위치로 복제하면 깨집니다. 상대 경로로 다시 {fix}")]
+    if not skills.is_dir():
+        return [(bridge_path, "링크 대상인 .agents/skills 디렉터리가 없습니다.")]
+    if not bridge.is_dir() or not bridge.samefile(skills):
+        return [(bridge_path, f"프로젝트 스킬 원본 .agents/skills를 가리키지 않습니다. {fix}")]
+    return []
 
 
 def main():

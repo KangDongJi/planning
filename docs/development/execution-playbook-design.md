@@ -235,7 +235,7 @@ PB-07은 운영 구조 자체의 검토에, PB-08은 확정된 결정의 문서 
 
 ## 16. 기본 스킬 구성
 
-5절에 연결된 각 스킬의 `SKILL.md`, `agents/openai.yaml`과 본문에서 사용하는 `references/`를 함께 배치한다. 새 환경에서 구조·참조와 대표 요청의 처리 결과를 확인한다.
+5절에 연결된 각 스킬의 `SKILL.md`, `agents/openai.yaml`과 본문에서 사용하는 `references/`를 함께 배치한다. Claude Code가 같은 원본을 쓰도록 새 프로젝트 루트에 상대 링크 `.claude/skills`를 둔다. 링크가 없으면 `mkdir -p .claude && ln -s ../.agents/skills .claude/skills`로 만든다. 이미 실제 폴더가 있으면 프로젝트 전용 스킬을 `.agents/skills/`로 옮긴 뒤 링크로 바꾼다. 새 환경에서 구조·참조와 대표 요청의 처리 결과를 확인한다.
 
 ## 17. 스킬 작성 및 유지 기준
 

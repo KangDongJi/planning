@@ -86,6 +86,7 @@ PM 팀장(Codex)이 공통 원본과 대상 프로젝트의 배정 안내·여�
 - 2026-11-28에 PM 팀장(Codex)이 사용자 요청에 따라 `planning` 공통 원본(기준 `1b644a0`)의 [역할별 업무 스킬](../planning/role-structure.md#역할별-업무-스킬)을 갱신했다. PM용 `roadmap-update`와 기획·리서치용 `customer-research`를 사용자 전역에 설치하고, 기존 디자인·개발·테스트 스킬의 사용 시점을 연결했다.
 - 2026-11-28에 PM 팀장(Codex)이 사용자 요청에 따라 [W-020](../work/w-020-role-skill-transition.md)에서 확인한 네 절차의 담당과 스킬 사용 시점을 공통 역할표에 반영했다. 일반 완료 보고와 병합·배포 준비 검토의 적용 기준을 구분하고 위키에서 역할표를 연결했다.
 - 2026-11-28 사용자 요청에 따라 PM 팀장(Codex)이 `planning` 작업 트리의 기획·개발 배정 시범을 검수한 뒤 [여섯 역할의 배정 양식](../../.agents/skills/route-project-work/SKILL.md#역할별-배정문-작성)을 PM 배정 스킬로 옮겼다. 역할 문서에는 호출·승인·검수 기준을 남겼다. [W-020 전환 기록](../work/w-020-role-skill-transition.md#역할별-배정-양식-전환)
+- 2026-11-29 사용자 지시(“옮겨서 진행”)에 따라 PM 팀장(Claude Code)이 [W-021](../work/w-021-skill-link-hardening.md)에서 `.claude/skills` 검사를 보강했다. 절대 경로 링크를 거부하고, 실패 원인별로 복구 방법을 안내하며, `.agents/skills`가 링크인 저장소를 허용한다. README·플레이북 16절에 링크 생성과 기존 폴더 보존 절차를, `.gitignore`에 Claude Code 개인 설정 제외를 추가했다. 미병합 브랜치 `w-016-tool-compat`의 같은 개선을 `6c22a2d` 기준으로 다시 적용한 것이다.
 
 ## README에서 이동한 상세 기록
 

@@ -4,7 +4,7 @@
 
 - 문서 목적: 운영 문서 정합성 검증기와 역할별 스킬 시범의 실행 결과를 기록한다.
 - 문서 상태: 확정
-- 관련 작업 묶음: [W-005 정합성 검증기](../work/w-005-operating-doc-validator-pilot.md), [W-020 역할 문서의 스킬 전환](../work/w-020-role-skill-transition.md)
+- 관련 작업 묶음: [W-005 정합성 검증기](../work/w-005-operating-doc-validator-pilot.md), [W-020 역할 문서의 스킬 전환](../work/w-020-role-skill-transition.md), [W-021 스킬 링크 검사 보강](../work/w-021-skill-link-hardening.md)
 - W-005 관련 기능: [F-001](../development/operating-doc-validator-spec.md)
 - W-005 대상 변경 버전: 2026-09-23 작업 트리
 - W-005 실행 환경: macOS 로컬 작업 공간, Python 3.9.6, 외부 의존성 없음
@@ -182,3 +182,13 @@ Codex CLI `0.171.0-alpha.13.2`에 `gpt-6.2-sol`, 추론 강도 `medium`을 지�
 | 보완 후 · E | `01a2224d-e03f-7b20-8229-2c91132bf4ee` | `88881078930e` |
 | 보완 후 · F | `01a2224e-4ac6-78a1-8323-8eafd66b41ce` | `a6f93f7d4c5f` |
 | 보완 후 · R | `01a2224e-b1e7-7d43-a64f-7e4f54e7c992` | `0107318d2300` |
+
+## W-021 스킬 링크 검사 보강
+
+- 대상 버전: 2026-11-29 `w-021-tool-link-hardening` 작업 트리(`6c22a2d` 기반)
+- 실행 환경: macOS 로컬 작업 공간, Python 3.9.6, 외부 의존성 없음
+- 수행·검토: PM 팀장(Claude Code)이 구현·실행하고 자체 검토했다. 별도·독립 검토는 하지 않았다.
+
+| 테스트 결과 ID | 테스트 ID | 관련 개발 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-030 | TEST-004 | DEV-005 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_operating_docs.py .`, `git diff --check` | 단위·시나리오 13건 통과(신규 2건, 오류 구성 5개는 하위 사례). 검증기 5개 검사 통과, 종료 코드 0. 공백 오류 없음. | 통과 | [시나리오 테스트](../../tests/test_operating_doc_validator_scenarios.py), [배정 묶음 검사](../../scripts/validate_role_bundle.py), 2026-11-29 명령 출력 |
