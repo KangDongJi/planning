@@ -16,7 +16,12 @@ AGENTS.md
 CLAUDE.md                       # @AGENTS.md
 .claude/skills                   # 상대 링크 → ../.agents/skills
 .claude/agents/                  # Claude Code 역할 에이전트 정의(역할 스킬을 가리킴)
+.agents/plugins/planning-roles/   # Antigravity 역할 하위 에이전트 정의(역할 스킬을 가리킴)
 scripts/validate_role_bundle.py  # 플레이북 스킬 목록·배정 양식·CLI 진입점 검사
+scripts/check_role_reply.py      # 역할 에이전트 회신 JSON(회신 스키마·완료 기준) 검사
+scripts/measure_doc_load.py      # 세 CLI의 문서 로드·위임·형식 측정
+scripts/grade_replies.py         # 키워드 판정(빠른 1차 확인)
+scripts/judge_replies.py         # 다른 CLI가 판정 기준표로 채점
 README.md
 .agents/skills/                 # 공통 스킬 8개, 개발·테스트 역할 스킬 2개와 참조 파일
 docs/

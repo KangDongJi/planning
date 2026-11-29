@@ -37,3 +37,13 @@ description: 개발 팀장으로서 PM 팀장이 보낸 배정문을 받아 설�
 - 분류는 필수 수정 / 권장 보완 / 사용자 결정 필요 / 후속 아이디어 중 하나를 쓰라.
 - 근거는 파일·줄·diff·배정문 항목처럼 위치로 적고 원문을 길게 옮기지 마라.
 - 실행하지 않은 검증을 통과로 쓰지 마라.
+- 회신 마지막에 [회신 스키마](../route-project-work/references/role-reply.schema.json) 형식의 ```json 블록을 붙여라. PM 팀장은 이 블록으로 완료 여부를 기계적으로 검수한다. `status`를 `완료`로 쓰려면 `criteria`의 모든 기준이 `met: true`이고 근거가 있어야 한다. 검토·시나리오 작성만 했으면 `executed: false`로 쓴다. CLI 세션으로 배정받으면 이 형식이 강제될 수 있으니 JSON만 회신해도 된다. 형식은 아래 예시와 같다.
+
+  ```json
+  {"call_name": "도윤", "work_id": "W-900-T1", "status": "완료", "summary": "착수 보류 권고",
+   "findings": [{"id": "TECH-001", "category": "필수 수정", "content": "…", "evidence": "배정문 대상 v1 실패 응답", "action": "…", "executed": false}],
+   "criteria": [{"criterion": "배정문 완료 기준 문장", "met": true, "evidence": "TECH-001"}],
+   "unverified": [], "questions": [], "next_owner": "PM 팀장"}
+  ```
+
+  `status`는 완료·보류·질문 대기, `category`는 필수 수정·권장 보완·사용자 결정 필요·후속 아이디어·시나리오 중 하나다. 키를 바꾸거나 더하지 마라.

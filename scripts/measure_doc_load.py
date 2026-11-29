@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
+import tempfile
 import subprocess
 import sys
 import time
@@ -76,13 +78,17 @@ class Run:
     claims_delegation: bool = False
 
 
+AGY_MODE = "plan"
+AGY_BRAIN = Path.home() / ".gemini/antigravity-cli/brain"
+
+
 def command(tool: str, prompt: str) -> list[str]:
     if tool == "claude":
         return ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
                 "--disallowedTools", "Edit,Write,MultiEdit,NotebookEdit,Bash", "--no-session-persistence"]
     if tool == "codex":
         return ["codex", "exec", "--json", "-s", "read-only", "--ephemeral", "--color", "never", prompt]
-    return ["agy", "-p", prompt, "--output-format", "stream-json", "--mode", "plan", "--sandbox",
+    return ["agy", "-p", prompt, "--output-format", "stream-json", "--mode", AGY_MODE, "--sandbox",
             "--print-timeout", f"{TIMEOUT_SECONDS}s"]
 
 
@@ -193,7 +199,10 @@ def parse_agy(run: Run, root: Path, text: str) -> str:
     reply = ""
     streamed: dict[int, str] = {}
     last_step = ("", "")
+    conversation = ""
     for event in events(text):
+        conversation = conversation or event.get("conversation_id") or event.get("init", {}).get("conversation_id", "") \
+            or event.get("step_update", {}).get("conversation_id", "")
         step = event.get("step_update", {})
         info = step.get("tool_info", {})
         if step.get("step_type"):
@@ -222,6 +231,9 @@ def parse_agy(run: Run, root: Path, text: str) -> str:
             usage = result.get("usage", {})
             run.input_tokens = usage.get("input_tokens", 0) + usage.get("cache_read_tokens", 0)
             run.output_tokens = usage.get("output_tokens", 0)
+    # stream-json에는 하위 에이전트 호출이 나오지 않을 수 있어 대화 기록을 확인한다(W-037).
+    if conversation and any((AGY_BRAIN / conversation / ".system_generated/subagents").glob("*.json")):
+        run.delegated = True
     if last_step != ("agent_response", "DONE"):
         run.complete = False
         run.note = f"마지막 단계 {last_step[0]} {last_step[1]}: 답변 전에 중단"
@@ -280,21 +292,36 @@ def main(argv=None) -> int:
     parser.add_argument("--out", required=True, type=Path, help="raw event logs and results.json directory")
     parser.add_argument("--tools", default=",".join(TOOLS))
     parser.add_argument("--cases", default="", help="comma-separated case ids; default all")
+    parser.add_argument("--repeat", type=int, default=1, help="runs per case and tool")
+    parser.add_argument("--agy-mode", default="plan", choices=["plan", "auto", "accept-edits"])
+    parser.add_argument("--copy", action="store_true", help="run in a temporary copy of the repository")
     args = parser.parse_args(argv)
+    global AGY_MODE
+    AGY_MODE = args.agy_mode
     root = args.root.resolve()
+    if args.copy:
+        copy_dir = Path(tempfile.mkdtemp(prefix="measure-copy-")) / root.name
+        shutil.copytree(root, copy_dir, symlinks=True, ignore=shutil.ignore_patterns("__pycache__"))
+        root = copy_dir
     tools = [tool for tool in args.tools.split(",") if tool in TOOLS]
     cases = [case for case in CASES if not args.cases or case[0] in args.cases.split(",")]
     args.out.mkdir(parents=True, exist_ok=True)
     before = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
 
     runs: list[Run] = []
-    for case, name, prompt in cases:
-        with ThreadPoolExecutor(len(tools)) as pool:
-            runs.extend(pool.map(lambda tool: run_case(root, args.out, tool, case, name, prompt), tools))
-        print(f"done {case}", file=sys.stderr, flush=True)
+    for repeat in range(1, args.repeat + 1):
+        for case, name, prompt in cases:
+            label = case if args.repeat == 1 else f"{case}#{repeat}"
+            with ThreadPoolExecutor(len(tools)) as pool:
+                found = list(pool.map(lambda tool: run_case(root, args.out, tool, label, name, prompt), tools))
+            for run in found:
+                run.case = case
+            runs.extend(found)
+            print(f"done {label}", file=sys.stderr, flush=True)
 
     after = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
-    report = {"root": str(root), "worktree_unchanged": before == after, "runs": [asdict(run) for run in runs]}
+    report = {"root": str(root), "agy_mode": AGY_MODE, "repeat": args.repeat, "worktree_unchanged": before == after,
+              "runs": [asdict(run) for run in runs]}
     (args.out / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(summary(runs))
     print(f"\n작업 트리 변경 없음: {before == after}")

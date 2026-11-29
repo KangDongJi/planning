@@ -100,6 +100,11 @@ PM 팀장(Codex)이 공통 원본과 대상 프로젝트의 배정 안내·여�
 - 2026-11-29 사용자 지시(“FND-001 수정”)에 따라 PM 팀장(Claude Code)이 [W-032](../work/w-032-delegation-check.md)에서 위임 절차에 수단 확인 단계를, `AGENTS.md`에 다른 팀장 이름을 첫 줄에 쓰는 조건(별도 에이전트의 실제 회신)을 추가했다. 측정 스크립트가 세 도구의 실제 위임을 감지하게 했으며, 그 결과 FND-001의 Codex 부분은 측정 사각지대로 인한 오판으로 정정했다.
 - 2026-11-29 [W-033](../work/w-033-lighter-records.md): 문서 규칙에 변경 종류별 기록 위치를 정했다. 운영 측정은 작업 기록과 `docs/work/data/`에, `docs/test/`에는 제품 QA와 검증기·스크립트 테스트만 둔다.
 - 2026-11-29 [W-034](../work/w-034-doc-rules-split.md): 문서 규칙의 산출물별 규칙·보고서·위키 반영·문서명·추적성·보류·체크리스트를 `apply-document-update/references/`의 두 문서로 문장 그대로 옮겼다. 규칙의 의미는 바꾸지 않았다.
+- 2026-11-29 [W-035](../work/w-035-agents-slim.md): AGENTS.md의 겹치는 문장을 통합했다(11.5KB → 10.4KB, 핵심 구절 누락 0).
+- 2026-11-29 [W-036](../work/w-036-role-doc-design-split.md): 역할 문서의 디자인·브라우저 절을 참조 문서로 옮겼다.
+- 2026-11-29 [W-037](../work/w-037-antigravity-subagents.md): Antigravity 작업 공간 플러그인에 역할 하위 에이전트를 정의하고, 위임 절차의 도구별 전달 방법을 실제 확인한 경로로 고쳤다.
+- 2026-11-30 [W-039](../work/w-039-structured-replies.md): 역할 에이전트 회신에 JSON 스키마(`role-reply.schema.json`)를 정하고, PM 팀장의 검수 단계에 `scripts/check_role_reply.py` 검사를 넣었다.
+- 2026-11-30 [W-040](../work/w-040-cross-tool-judge.md): 답변을 쓴 도구와 다른 CLI가 판정 기준표로 채점하는 `scripts/judge_replies.py`를 추가하고 C·D 사례 기준을 정했다.
 
 ## README에서 이동한 상세 기록
 

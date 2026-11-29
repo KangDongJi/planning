@@ -212,6 +212,13 @@ class OperatingDocValidatorScenarioTests(unittest.TestCase):
             (agents / "dev-lead.md").write_text(
                 "---\nname: dev-lead\n---\n\n`.agents/skills/role-dev-lead/SKILL.md`를 따르라.\n", encoding="utf-8")
             self.assertEqual(0, run_validator(root).returncode)
+            plugin = root / ".agents/plugins/roles/agents"
+            plugin.mkdir(parents=True)
+            (plugin / "dev-lead.md").write_text("---\nname: dev-lead\nsubagent: true\n---\n\n역할 내용만 있다.\n", encoding="utf-8")
+            self.assertIn("하나를 가리키세요", run_validator(root).stdout)
+            (plugin / "dev-lead.md").write_text(
+                "---\nname: dev-lead\nsubagent: true\n---\n\n`.agents/skills/role-dev-lead/SKILL.md`를 따르라.\n", encoding="utf-8")
+            self.assertEqual(0, run_validator(root).returncode)
 
             (agents / "test-lead.md").write_text(
                 "---\nname: test-lead\n---\n\n`.agents/skills/role-test-lead/SKILL.md`를 따르라.\n" + "역할 설명. " * 120,

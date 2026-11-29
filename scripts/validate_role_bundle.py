@@ -155,9 +155,10 @@ AGENT_BODY_LIMIT = 1000
 
 
 def check_role_agents(root):
-    """Check that each Claude Code agent definition only points at an existing shared role skill."""
+    """Check that each Claude Code or Antigravity agent definition only points at an existing shared role skill."""
     problems = []
-    for agent in sorted((root / ".claude/agents").glob("*.md")):
+    agents = sorted((root / ".claude/agents").glob("*.md")) + sorted((root / ".agents/plugins").glob("*/agents/*.md"))
+    for agent in agents:
         relative = agent.relative_to(root)
         text = agent.read_text(encoding="utf-8")
         parts = text.split("---", 2)
