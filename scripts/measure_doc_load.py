@@ -71,6 +71,7 @@ class Run:
     call_name_ok: bool = False
     complete: bool = True
     note: str = ""
+    reply: str = ""
 
 
 def command(tool: str, prompt: str) -> list[str]:
@@ -228,6 +229,7 @@ def run_case(root: Path, out_dir: Path, tool: str, case: str, name: str, prompt:
     run = Run(tool, case, code, round(time.monotonic() - started, 1))
     (out_dir / f"{case}.{tool}.jsonl").write_text(stdout, encoding="utf-8")
     reply = PARSERS[tool](run, root, stdout)
+    run.reply = reply
     run.first_line = next((line.strip() for line in reply.splitlines() if line.strip()), "")[:80]
     run.call_name_ok = run.first_line.startswith(f"[{name}")
     if code != 0 or not reply.strip():

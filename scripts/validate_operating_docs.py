@@ -218,10 +218,9 @@ def check_work_index(root: Path) -> list[Finding]:
         if not record_path.is_file():
             findings.append(Finding("work-index", location, f"작업 기록이 없습니다: {record_path_text}"))
             continue
-        first_heading = next(
-            (line for line in record_path.read_text(encoding="utf-8").splitlines() if line.startswith("# ")),
-            "",
-        )
+        record_lines = record_path.read_text(encoding="utf-8").splitlines()
+        first_heading = next((line for line in record_lines if line.startswith("# ")), "")
+        findings.extend(check_record_format(root, record_path, work_id, cells[5], record_lines))
         if work_id not in first_heading:
             findings.append(
                 Finding("work-index", relative_path(root, record_path), f"첫 제목에 작업 묶음 ID {work_id}가 없습니다")
@@ -235,6 +234,68 @@ def check_work_index(root: Path) -> list[Finding]:
     return findings
 
 
+STATUS_RE = re.compile(r"^- 작업 상태:\s*([^(\n]+)")
+STANDARD_FORMAT_FROM = 27
+STANDARD_SECTIONS = ("## 범위와 승인", "## 작업 장부", "## 진행", "## 상태와 확인")
+
+
+def check_record_format(root: Path, record: Path, work_id: str, index_status: str, lines: list[str]) -> list[Finding]:
+    """Match the record's 작업 상태 with the index and require the standard sections from W-027."""
+    findings: list[Finding] = []
+    location = relative_path(root, record)
+    status = next((match.group(1).strip() for match in map(STATUS_RE.match, lines) if match), None)
+    if status is not None and status != index_status:
+        findings.append(Finding("work-index", location, f"작업 상태 '{status}'가 작업 목록의 '{index_status}'와 다릅니다"))
+    if int(work_id[2:]) >= STANDARD_FORMAT_FROM:
+        missing = [section for section in STANDARD_SECTIONS if section not in lines]
+        if missing:
+            findings.append(Finding("work-index", location, f"표준 형식의 절이 없습니다: {', '.join(missing)}"))
+        if status is None:
+            findings.append(Finding("work-index", location, "표준 형식의 `- 작업 상태:` 줄이 없습니다"))
+    return findings
+
+
+TEST_ROW_RE = re.compile(r"^\|\s*(TEST-\d{3})\s*\|")
+RESULT_ID_RE = re.compile(r"^\|\s*(TR-\d{3})\b")
+TEST_REF_RE = re.compile(r"TEST-\d{3}")
+
+
+def check_test_records(root: Path) -> list[Finding]:
+    """Keep TEST·TR IDs unique and make every referenced TEST ID exist."""
+    scenarios = root / "docs/test/test-scenarios.md"
+    results = root / "docs/test/test-results.md"
+    if not scenarios.is_file() or not results.is_file():
+        return []
+    findings: list[Finding] = []
+    test_ids = [m.group(1) for m in map(TEST_ROW_RE.match, scenarios.read_text(encoding="utf-8").splitlines()) if m]
+    for test_id, count in sorted(Counter(test_ids).items()):
+        if count > 1:
+            findings.append(Finding("test-records", "docs/test/test-scenarios.md", f"테스트 ID가 중복됐습니다: {test_id}"))
+    known = set(test_ids)
+    result_ids: list[str] = []
+    test_column: int | None = None
+    for number, line in enumerate(results.read_text(encoding="utf-8").splitlines(), start=1):
+        if not line.startswith("|"):
+            test_column = None
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if "테스트 ID" in cells:
+            test_column = cells.index("테스트 ID")
+            continue
+        match = RESULT_ID_RE.match(line)
+        if not match:
+            continue
+        result_ids.append(match.group(1))
+        if test_column is not None and test_column < len(cells):
+            for test_id in TEST_REF_RE.findall(cells[test_column]):
+                if test_id not in known:
+                    findings.append(Finding("test-records", f"docs/test/test-results.md:{number}", f"없는 테스트 ID를 참조합니다: {test_id}"))
+    for result_id, count in sorted(Counter(result_ids).items()):
+        if count > 1:
+            findings.append(Finding("test-records", "docs/test/test-results.md", f"테스트 결과 ID가 중복됐습니다: {result_id}"))
+    return findings
+
+
 Check = tuple[str, Callable[[Path], list[Finding]]]
 CHECKS: tuple[Check, ...] = (
     ("required-layout", check_required_layout),
@@ -242,6 +303,7 @@ CHECKS: tuple[Check, ...] = (
     ("planning-scope", check_planning_scope),
     ("markdown-links", check_markdown_links),
     ("work-index", check_work_index),
+    ("test-records", check_test_records),
 )
 
 

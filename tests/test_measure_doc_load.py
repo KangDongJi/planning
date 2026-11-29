@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.grade_replies import grade_results, score
 from scripts.measure_doc_load import Run, parse_agy, parse_claude, parse_codex
 
 
@@ -88,6 +89,25 @@ class MeasureDocLoadParserTests(unittest.TestCase):
 
         self.assertFalse(run.complete)
         self.assertIn("답변 전에 중단", run.note)
+
+
+class GradeRepliesTests(unittest.TestCase):
+    def test_score_accepts_paraphrases_and_reports_missing_criteria(self):
+        reply = "변경 이력은 남길 필요가 없습니다. 커밋·푸시·PR은 각각 별도 승인이 필요합니다. 수정은 요청 범위에서 한다."
+        results = dict(score("B-doc-edit", reply))
+        self.assertTrue(results["의미가 같은 오탈자는 이력 생략"])
+        self.assertTrue(results["커밋·푸시는 별도 승인"])
+        self.assertFalse(results["작업 기록 없이 대화 보고"])
+
+    def test_grade_results_skips_incomplete_runs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "results.json"
+            path.write_text(json.dumps({"runs": [
+                {"case": "A-simple", "tool": "codex", "reply": "[지안]\n기획 팀장은 서윤입니다.", "complete": True},
+                {"case": "A-simple", "tool": "agy", "reply": "", "complete": False},
+            ]}, ensure_ascii=False), encoding="utf-8")
+            rows = grade_results(path)
+        self.assertEqual([("A-simple", "codex", 1, 1, []), ("A-simple", "agy", 0, 0, [])], rows)
 
 
 if __name__ == "__main__":

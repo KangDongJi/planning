@@ -13,7 +13,7 @@ description: 복합 요청의 담당·권한·작업 순서를 정하거나, 지
 - 수신자에게 전달할 배정문을 요청하면 [호출명 사용 원칙](../../../docs/planning/role-structure.md#호출명-사용-원칙)에 따라 사용자가 지정했거나 유지 중인 창구의 호출명으로 답하라. 창구가 정해지지 않으면 PM 팀장을 기본으로 삼고, 아래 절차로 실제 수신자의 배정문을 작성하라. 요청이 배정문 작성까지이면 대화에 제출한 시점에 마쳐라.
 - 순서·권한·담당을 정할 때는 라우팅 절차를 사용하라. 간단한 계획은 필요한 단계만 짧게 답하고, 범위가 넓거나 상세 배정을 요청하면 단계별 작업 주문서를 작성하라.
 
-모델 지정·적용 확인이나 소진·수행자 교체가 요청에 포함되면 [모델 배정과 수행자 교체](references/model-assignment.md)의 해당 절을 열어라. 채팅 협업·병렬·일괄 배정은 [협업 운영 기준](references/collaboration.md), 교차 검증·재검토 회차는 [검토와 교차 검증 기준](references/review-and-verification.md)의 해당 절만 열어라.
+모델 지정·적용 확인이나 소진·수행자 교체가 요청에 포함되면 [모델 배정과 수행자 교체](references/model-assignment.md)의 해당 절을 열어라. 채팅 협업·병렬·일괄 배정은 [협업 운영 기준](references/collaboration.md), 교차 검증·재검토 회차는 [교차 검증 확인 목록](references/cross-validation-checklist.md)을 먼저 쓰고, 예외가 생기면 [검토와 교차 검증 기준](references/review-and-verification.md)의 해당 절만 열어라.
 
 ## 역할별 배정문 작성
 

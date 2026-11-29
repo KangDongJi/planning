@@ -232,3 +232,33 @@ Codex CLI `0.171.0-alpha.13.2`에 `gpt-6.2-sol`, 추론 강도 `medium`을 지�
 | 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
 |---|---|---|---|---|---|---|
 | TR-034 | TEST-008 | W-025 | 이동 전후 줄 대조 스크립트, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, 두 검증기, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,B-doc-edit,C-assign,D-cross-check,E-qa,H-pm-delegate` | 원본 296줄 중 빠진 줄 0, 새로 생긴 문장 0(소개 문단 제외). 테스트 19건과 두 검증기 통과. 18회 중 16회 답변 완료, 첫 줄 형식 16/16 준수. Antigravity D·E는 기존과 같은 권한 요청으로 미완료. 작업 트리 변경 없음. | 통과(1회 측정) | [W-025 결과](../work/w-025-role-doc-split.md#측정-결과), [원자료](w-025-after-results.json) |
+
+## W-026 간소 경로 재측정
+
+- 대상 버전: 2026-11-29 `w-026-light-path` 브랜치의 미커밋 작업 트리(기준 `6dc2ee8`)
+- 실행 환경: W-022와 같음
+- 수행·검토: PM 팀장(Claude Code) 실행·자체 검토
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-035 | TEST-009 | W-026 | `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,B-doc-edit,C-assign,E-qa` | 12회 모두 답변 완료, 첫 줄 형식 12/12 준수. B는 세 도구 모두 문서를 열지 않았다. C는 배정 양식을 열었다. 작업 트리 변경 없음. 답변 내용의 정확성은 W-029에서 확인한다. | 통과(1회 측정) | [W-026 결과](../work/w-026-light-path.md#측정-결과), [원자료](w-026-after-results.json) |
+
+## W-029 회신 품질 채점
+
+- 대상: W-022~W-026에서 저장한 측정 로그(7개 실행, 채점 가능 53건)
+- 실행 환경: macOS 로컬, Python 3.9.6
+- 수행·검토: PM 팀장(Claude Code) 실행, 점수가 낮은 답변 직접 확인
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-036 | TEST-010 | W-029 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/grade_replies.py <실행 폴더…>` | 테스트 23건 통과. 처음 채점에서 점수가 떨어진 건은 직접 확인해 보니 대부분 패턴 오판이었고, 기준을 보완한 뒤 경량화 전후로 떨어진 사례가 없었다. 실제 미흡은 Antigravity H(계획 모드에서 검토 미수행, 3회 모두)와 Codex F(요청 횟수 제한 누락, 전후 같음), Codex B(W-025, W-026 이후 해소)다. | 통과(키워드 판정) | [채점 결과](w-029-reply-grades.md), [W-029](../work/w-029-reply-quality.md#작업-장부) |
+
+## W-030 최종 재측정
+
+- 대상 버전: 2026-11-29 `w-026-light-path` 브랜치의 미커밋 작업 트리(W-026~W-030, 기준 `6dc2ee8`)
+- 실행 환경: W-022와 같음
+- 수행·검토: PM 팀장(Claude Code) 실행, 채점 누락 2건 직접 확인
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-037 | TEST-011 | W-030 | `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로>`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/grade_replies.py docs/test/w-030-final-results.json` | 24회 중 23회 답변 완료(Antigravity D는 기존 권한 요청 문제로 중단). 첫 줄 형식 23/23. 채점 18건 모두 만점. 양쪽 모두 완료한 사례끼리 비교한 기준선 대비 입력 토큰: Claude −29%, Codex −15%, Antigravity −26%. 도구 결과: −85%, −71%, −87%. Claude D는 확인 목록(3.5KB)을 읽고 입력 토큰이 W-025 대비 −64%. 작업 트리 변경 없음. | 통과(1회 측정·키워드 판정) | [W-030](../work/w-030-cross-validation-checklist.md#최종-측정-결과), [원자료](w-030-final-results.json), [채점](w-029-reply-grades.md#w-030-최종-측정-채점) |

@@ -88,7 +88,7 @@ class OperatingDocValidatorScenarioTests(unittest.TestCase):
             result = run_validator(root)
 
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-            self.assertIn("OK: 5개 검사 통과", result.stdout)
+            self.assertIn("OK: 6개 검사 통과", result.stdout)
 
     def test_catalog_checks_rows_even_when_all_skill_files_exist(self):
         with tempfile.TemporaryDirectory() as directory:

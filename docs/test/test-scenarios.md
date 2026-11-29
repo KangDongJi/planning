@@ -20,5 +20,8 @@
 | TEST-006 | 시나리오·측정 실행 | W-023 | W-023 작업 트리 | `python3 -m unittest discover -s tests` 실행 후 `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,E-qa` 실행 | 호출명 표 누락·중복이 검사에서 실패한다. A 사례는 역할 문서를 열지 않고 답하며, 완료한 실행의 첫 줄이 `[호출명]` 형식이다. | 통과 · TR-032 |
 | TEST-007 | 시나리오·측정 실행 | W-024 | 역할 스킬 설치 전후 작업 트리 | `python3 -m unittest discover -s tests` 실행 후 설치 전후에 `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases F-dev-brief,G-test-brief,H-pm-delegate` 실행 | 에이전트 정의가 존재하는 역할 스킬 하나만 가리키고 짧은지 검사한다. 배정문을 받은 팀장은 역할 문서를 열지 않는다. PM 위임 결과의 첫 줄이 실제 수행 역할을 표시한다. | 통과 · TR-033 |
 | TEST-008 | 이동 대조·측정 실행 | W-025 | 분리 전 `role-structure.md`(`a980ed2`)와 분리 후 작업 트리 | 분리 전 문서의 비어 있지 않은 줄이 분리 후 역할 문서·참조 문서 2개에 링크 대상을 제외하고 모두 있는지 대조한 뒤, `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,B-doc-edit,C-assign,D-cross-check,E-qa,H-pm-delegate` 실행 | 빠진 줄과 새로 생긴 문장이 없다. 링크 검사가 통과한다. PM 쪽 사례의 역할 문서 읽기 분량이 줄어든다. | 통과 · TR-034 |
+| TEST-009 | 측정 실행 | W-026 | 간소 경로 추가 후 작업 트리 | `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,B-doc-edit,C-assign,E-qa` 실행 | 간소 경로 대상(A·B)은 다른 기준 문서를 열지 않는다. 대상이 아닌 배정(C)은 기존처럼 필요한 양식을 연다. | 통과 · TR-035 |
+| TEST-010 | 단위·채점 실행 | W-029 | 저장된 측정 로그 7개 실행 폴더 | `python3 -m unittest tests.test_measure_doc_load` 실행 후 `python3 scripts/grade_replies.py <실행 폴더…>` 실행 | 채점기가 바꿔 쓴 표현을 인정하고 미완료 실행을 제외한다. 경량화(W-023~W-026) 전후로 같은 사례의 점수가 떨어지지 않는다. | 통과 · TR-036 |
+| TEST-011 | 측정·채점 실행 | W-030 | W-026~W-030 반영 작업 트리 | `python3 scripts/measure_doc_load.py . --out <임시 경로>` 전 사례 실행 후 `python3 scripts/grade_replies.py <results.json>` 실행 | 기준선 대비 문서 읽기와 입력 토큰이 줄고, 채점 점수가 떨어지지 않으며, 첫 줄 형식을 지킨다. 교차 검증 사례(D)는 상세 문서 대신 확인 목록을 먼저 읽는다. | 통과 · TR-037 |
 
 실행 결과와 증거는 [테스트 결과](test-results.md)에 기록한다.
