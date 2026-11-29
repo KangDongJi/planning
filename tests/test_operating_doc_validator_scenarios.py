@@ -38,6 +38,11 @@ def build_valid_repository(root: Path) -> None:
     (root / ROLE_DOC).write_text(
         "[배정](../../.agents/skills/route-project-work/SKILL.md#역할별-배정문-작성)\n", encoding="utf-8"
     )
+    names = {"PM": "지안", "기획": "서윤", "리서치": "민재", "디자인": "하린", "개발": "도윤", "테스트": "유나"}
+    table = "\n".join(f"| {name} | {role} 팀장 |" for role, name in names.items())
+    (root / "AGENTS.md").write_text(
+        f"# AGENTS\n\n## 호출명과 응답 표시\n\n| 호출명 | 역할 |\n|---|---|\n{table}\n", encoding="utf-8"
+    )
     (root / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
     (root / ".claude").mkdir()
     (root / ".claude/skills").symlink_to("../.agents/skills")
@@ -177,6 +182,46 @@ class OperatingDocValidatorScenarioTests(unittest.TestCase):
                 self.assertEqual(1, result.returncode, result.stdout)
                 self.assertIn(message, result.stdout)
                 self.assertIn("FAILED: 1개 정합성 오류", result.stdout)
+
+    def test_call_name_table_must_list_each_team_lead_once(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build_valid_repository(root)
+            agents = root / "AGENTS.md"
+            text = agents.read_text(encoding="utf-8")
+            agents.write_text(text.replace("| 유나 | 테스트 팀장 |\n", "") + "| 도윤2 | 개발 팀장 |\n", encoding="utf-8")
+            result = run_validator(root)
+            self.assertEqual(1, result.returncode, result.stdout)
+            self.assertIn("테스트 팀장의 호출명은 한 행이어야 합니다", result.stdout)
+            self.assertIn("개발 팀장의 호출명은 한 행이어야 합니다", result.stdout)
+
+            agents.write_text("# AGENTS\n", encoding="utf-8")
+            result = run_validator(root)
+            self.assertEqual(1, result.returncode, result.stdout)
+            self.assertIn("호출명 원본 절", result.stdout)
+
+    def test_role_agents_must_point_at_one_existing_skill_and_stay_thin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            build_valid_repository(root)
+            agents = root / ".claude/agents"
+            agents.mkdir()
+            skill = root / ".agents/skills/role-dev-lead/SKILL.md"
+            skill.parent.mkdir()
+            skill.write_text("# 개발 팀장 역할\n", encoding="utf-8")
+            (agents / "dev-lead.md").write_text(
+                "---\nname: dev-lead\n---\n\n`.agents/skills/role-dev-lead/SKILL.md`를 따르라.\n", encoding="utf-8")
+            self.assertEqual(0, run_validator(root).returncode)
+
+            (agents / "test-lead.md").write_text(
+                "---\nname: test-lead\n---\n\n`.agents/skills/role-test-lead/SKILL.md`를 따르라.\n" + "역할 설명. " * 120,
+                encoding="utf-8")
+            (agents / "loose.md").write_text("---\nname: loose\n---\n\n역할 내용만 있다.\n", encoding="utf-8")
+            result = run_validator(root)
+            self.assertEqual(1, result.returncode, result.stdout)
+            self.assertIn("가리킨 역할 스킬이 없습니다: role-test-lead", result.stdout)
+            self.assertIn("바이트를 넘습니다", result.stdout)
+            self.assertIn("역할 스킬 `.agents/skills/<이름>/SKILL.md` 하나를 가리키세요", result.stdout)
 
     def test_skill_bridge_accepts_symlinked_shared_skills(self):
         with tempfile.TemporaryDirectory() as directory:

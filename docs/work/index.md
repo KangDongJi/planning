@@ -16,6 +16,9 @@
 
 | 작업 묶음 ID | 프로젝트 | 기능 ID | 제목 | 담당 | 상태 | 마지막 확인일 | 작업 기록·관련 문서 |
 |---|---|---|---|---|---|---|---|
+| W-024 | 공통 | 적용 제외 | PM 중심 위임 구조와 개발·테스트 역할 에이전트 시범 | PM 팀장 | 완료 | 2026-11-29 | [작업 기록](w-024-role-agent-pilot.md) · [TR-033](../test/test-results.md#w-024-역할-에이전트-시범) |
+| W-023 | 공통 | 적용 제외 | 호출명 원본의 AGENTS.md 이동과 첫 줄 형식 예시 | PM 팀장 | 완료 | 2026-11-29 | [작업 기록](w-023-call-name-in-agents.md) · [TR-032](../test/test-results.md#w-023-호출명-이동-후-재측정) |
+| W-022 | 공통 | 적용 제외 | 운영 문서 로드 분량 기준선 측정 | PM 팀장 | 완료 | 2026-11-29 | [작업 기록](w-022-doc-load-baseline.md) · [TR-031](../test/test-results.md#w-022-운영-문서-로드-기준선) |
 | W-021 | 공통 | F-001 | Claude Code 스킬 링크 검사 보강과 적용 안내 | PM 팀장 | 완료 | 2026-11-29 | [작업 기록](w-021-skill-link-hardening.md) · [TR-030](../test/test-results.md#w-021-스킬-링크-검사-보강) |
 | W-020 | 공통 | 적용 제외 | 공통 역할 문서의 스킬 전환 계획 | PM 팀장 | 완료 | 2026-11-28 | [단계별 체크리스트](w-020-role-skill-transition.md) · [1차 인계·재개](../test/test-results.md#w-020-인계재개-시범) · [2차 역할별 배정문](../test/test-results.md#w-020-역할별-배정문-시범) · [3차 수정 인계·재검증](../test/test-results.md#w-020-수정-인계와-재검증) · [4차 완료 보고](../test/test-results.md#w-020-완료-근거-취합과-사용자-보고) · [배정 양식 전환](w-020-role-skill-transition.md#역할별-배정-양식-전환) |
 | W-015 | 공통 | 적용 제외 | 모델 소진·전환과 부분 재개 기준 | PM 팀장 | 완료 | 2026-10-22 | [작업 기록](w-015-model-fallback-resume.md) |

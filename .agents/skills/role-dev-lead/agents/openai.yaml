@@ -1,0 +1,4 @@
+interface:
+  display_name: "개발 팀장 역할"
+  short_description: "배정문만으로 기술 검토·구현을 수행하고 요약과 근거 위치로 회신합니다"
+  default_prompt: "$role-dev-lead를 사용해 이 배정문의 개발 팀장 업무를 수행해 주세요."

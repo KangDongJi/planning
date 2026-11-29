@@ -141,9 +141,58 @@ def check_bundle(root):
         problems.append((ROUTER, "공통 배정 조건 파일과 연결을 확인하세요."))
     if not (root / "AGENTS.md").is_file():
         problems.append((Path("AGENTS.md"), "공통 운영 지침이 없습니다."))
+    else:
+        problems.extend(check_call_name_table(root))
     if "@AGENTS.md" not in instructions(root / "CLAUDE.md"):
         problems.append((Path("CLAUDE.md"), "공통 운영 지침을 가져오는 @AGENTS.md가 없습니다."))
     problems.extend(check_skill_bridge(root))
+    problems.extend(check_role_agents(root))
+    return problems
+
+
+AGENT_SKILL = re.compile(r"\.agents/skills/([\w-]+)/SKILL\.md")
+AGENT_BODY_LIMIT = 1000
+
+
+def check_role_agents(root):
+    """Check that each Claude Code agent definition only points at an existing shared role skill."""
+    problems = []
+    for agent in sorted((root / ".claude/agents").glob("*.md")):
+        relative = agent.relative_to(root)
+        text = agent.read_text(encoding="utf-8")
+        parts = text.split("---", 2)
+        body = parts[2] if text.startswith("---") and len(parts) == 3 else text
+        skills = AGENT_SKILL.findall(body)
+        if len(skills) != 1:
+            problems.append((relative, "본문에서 따를 역할 스킬 `.agents/skills/<이름>/SKILL.md` 하나를 가리키세요."))
+            continue
+        if not (root / ".agents/skills" / skills[0] / "SKILL.md").is_file():
+            problems.append((relative, f"가리킨 역할 스킬이 없습니다: {skills[0]}"))
+        if len(body.strip().encode("utf-8")) > AGENT_BODY_LIMIT:
+            problems.append((relative, f"에이전트 정의 본문이 {AGENT_BODY_LIMIT}바이트를 넘습니다. 역할 내용은 스킬에 두세요."))
+    return problems
+
+
+CALL_NAME_HEADING = "## 호출명과 응답 표시"
+CALL_NAME_ROW = re.compile(r"^\|\s*([^|]+?)\s*\|\s*(PM|기획|리서치|디자인|개발|테스트) 팀장\s*\|$")
+
+
+def check_call_name_table(root):
+    """Check that AGENTS.md holds one call name for each of the six team leads."""
+    lines = instructions(root / "AGENTS.md")
+    if CALL_NAME_HEADING not in lines:
+        return [(Path("AGENTS.md"), f"호출명 원본 절 `{CALL_NAME_HEADING}`이 없습니다.")]
+    start = lines.index(CALL_NAME_HEADING) + 1
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("## ")), len(lines))
+    names = defaultdict(list)
+    for line in lines[start:end]:
+        match = CALL_NAME_ROW.match(line.strip())
+        if match:
+            names[match.group(2)].append(match.group(1))
+    problems = []
+    for role in ROLE_FORMS:
+        if len(names[role]) != 1:
+            problems.append((Path("AGENTS.md"), f"{role} 팀장의 호출명은 한 행이어야 합니다. 발견: {names[role]}"))
     return problems
 
 

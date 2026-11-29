@@ -16,5 +16,8 @@
 | TEST-002 | 사용자 시나리오 테스트 | DEV-001, DEV-003 | 현재 저장소의 작업 트리 | `python3 scripts/validate_operating_docs.py .` 실행 | 모든 검사 항목이 통과하고 종료 코드 0을 반환한다. | 통과 · TR-004 |
 | TEST-003 | 사용자 시나리오 테스트 | DEV-001, DEV-003 | 임시 정상·오류 저장소와 존재하지 않는 루트 | `python3 -m unittest tests.test_operating_doc_validator_scenarios` 실행 | 정상 저장소는 0, 오류 저장소는 원인과 1, 잘못된 루트는 2를 반환한다. | 통과 · TR-002 |
 | TEST-004 | 사용자 시나리오 테스트 | DEV-005 | 정상 링크 저장소, `.agents/skills`가 링크인 저장소, 링크 없음·실제 폴더·절대 경로·잘못된 대상·끊어진 링크 저장소 | `python3 -m unittest tests.test_operating_doc_validator_scenarios` 실행 | 앞의 두 저장소는 0을, 나머지 다섯은 각각의 원인 메시지와 1을 반환한다. | 통과 · TR-030 |
+| TEST-005 | 단위·측정 실행 | W-022 | Python 3.9 이상, `claude`·`codex`·`agy` CLI | `python3 -m unittest tests.test_measure_doc_load` 실행 후 `python3 scripts/measure_doc_load.py . --out <임시 경로>` 실행 | 파서가 세 도구의 파일·토큰·답변을 추출하고 미완료 실행을 표시한다. 측정 대상 도구는 작업 트리를 바꾸지 않는다. | 통과 · TR-031 |
+| TEST-006 | 시나리오·측정 실행 | W-023 | W-023 작업 트리 | `python3 -m unittest discover -s tests` 실행 후 `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,E-qa` 실행 | 호출명 표 누락·중복이 검사에서 실패한다. A 사례는 역할 문서를 열지 않고 답하며, 완료한 실행의 첫 줄이 `[호출명]` 형식이다. | 통과 · TR-032 |
+| TEST-007 | 시나리오·측정 실행 | W-024 | 역할 스킬 설치 전후 작업 트리 | `python3 -m unittest discover -s tests` 실행 후 설치 전후에 `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases F-dev-brief,G-test-brief,H-pm-delegate` 실행 | 에이전트 정의가 존재하는 역할 스킬 하나만 가리키고 짧은지 검사한다. 배정문을 받은 팀장은 역할 문서를 열지 않는다. PM 위임 결과의 첫 줄이 실제 수행 역할을 표시한다. | 통과 · TR-033 |
 
 실행 결과와 증거는 [테스트 결과](test-results.md)에 기록한다.

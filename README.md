@@ -15,9 +15,10 @@
 AGENTS.md
 CLAUDE.md                       # @AGENTS.md
 .claude/skills                   # 상대 링크 → ../.agents/skills
+.claude/agents/                  # Claude Code 역할 에이전트 정의(역할 스킬을 가리킴)
 scripts/validate_role_bundle.py  # 플레이북 스킬 목록·배정 양식·CLI 진입점 검사
 README.md
-.agents/skills/                 # 공통 스킬 8개와 각 스킬이 참조하는 파일
+.agents/skills/                 # 공통 스킬 8개, 개발·테스트 역할 스킬 2개와 참조 파일
 docs/
   product-planning.md           # 새 프로젝트용 미작성 초안
   planning/
@@ -52,7 +53,7 @@ docs/
 
 이미 이관된 프로젝트에는 기존 `AGENTS.md`·기획서·동일 이름 스킬을 덮어쓰지 않는다. 비교 후 공통 규칙과 누락 항목만 통합하며 `docs/product-planning.md`는 기존 기획서를 유지한다. 현재 저장소의 위키·작업·이력은 프로젝트별로 관리한다. 새 프로젝트는 자체 기준 문서와 현재 인계를 사용한다. 이력 조회는 경위 확인이나 버전 비교를 요청한 범위에 한한다.
 
-호출명을 바꾸려면 docs/planning/role-structure.md의 역할 목록에서 변경한다. 책임·절차는 직책명으로 유지한다. 사용자 전역 도구·플러그인·스킬은 이 묶음에 포함되지 않으므로 대상 환경에서 가용성을 확인한다.
+호출명을 바꾸려면 `AGENTS.md`의 호출명 표만 변경한다. 책임·절차는 직책명으로 유지한다. 사용자 전역 도구·플러그인·스킬은 이 묶음에 포함되지 않으므로 대상 환경에서 가용성을 확인한다.
 
 ### 역할 문서와 스킬을 함께 적용할 때
 

@@ -192,3 +192,33 @@ Codex CLI `0.171.0-alpha.13.2`에 `gpt-6.2-sol`, 추론 강도 `medium`을 지�
 | 테스트 결과 ID | 테스트 ID | 관련 개발 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
 |---|---|---|---|---|---|---|
 | TR-030 | TEST-004 | DEV-005 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_operating_docs.py .`, `git diff --check` | 단위·시나리오 13건 통과(신규 2건, 오류 구성 5개는 하위 사례). 검증기 5개 검사 통과, 종료 코드 0. 공백 오류 없음. | 통과 | [시나리오 테스트](../../tests/test_operating_doc_validator_scenarios.py), [배정 묶음 검사](../../scripts/validate_role_bundle.py), 2026-11-29 명령 출력 |
+
+## W-022 운영 문서 로드 기준선
+
+- 대상 버전: 2026-11-29 `w-022-doc-load-baseline` 작업 트리(측정 대상 문서는 `b8980da`와 같다)
+- 실행 환경: macOS 로컬, Python 3.9.6, Claude Code 2.1.332, Codex 0.172.0, Antigravity CLI 1.5.19
+- 수행·검토: PM 팀장(Claude Code)이 실행하고 자체 검토했다.
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-031 | TEST-005 | W-022 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_measure_doc_load -v`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로>`, Antigravity D·E 재실행 | 파서 테스트 4건 통과. 15회 실행 중 13회가 답변을 완료했다. Antigravity D·E는 `run_command` 권한 요청으로 두 번 모두 중단됐다. 측정 대상 도구의 파일 변경은 없었다. | 통과(측정 한계 기록) | [W-022 결과](../work/w-022-doc-load-baseline.md#결과), [원자료](w-022-baseline-results.json) |
+
+## W-023 호출명 이동 후 재측정
+
+- 대상 버전: 2026-11-29 `w-022-doc-load-baseline` 브랜치의 W-023 미커밋 작업 트리
+- 실행 환경: W-022와 같음
+- 수행·검토: PM 팀장(Claude Code) 실행·자체 검토
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-032 | TEST-006 | W-023 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,E-qa` | 테스트 18건 통과. A 사례는 세 도구 모두 문서를 열지 않고 답했다. 완료한 5회 모두 첫 줄 형식을 지켰다. Antigravity E는 기준선과 같은 이유(`run_command` 권한 요청)로 미완료다. | 통과(1회 측정) | [W-023 결과](../work/w-023-call-name-in-agents.md#재측정-결과), [원자료](w-023-after-results.json) |
+
+## W-024 역할 에이전트 시범
+
+- 대상 버전: 2026-11-29 `w-022-doc-load-baseline` 브랜치의 W-024 미커밋 작업 트리(설치 전 측정은 W-023 상태)
+- 실행 환경: W-022와 같음
+- 수행·검토: PM 팀장(Claude Code) 실행·자체 검토
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-033 | TEST-007 | W-024 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, 설치 전후 `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases F-dev-brief,G-test-brief,H-pm-delegate` | 테스트 19건 통과. 설치 후 9회 모두 답변 완료, 첫 줄 형식 9/9 준수. 배정문을 받은 팀장은 세 도구 모두 역할 문서를 열지 않았다. Claude PM은 `dev-lead` 에이전트로 실제 위임했다. 작업 트리 변경 없음. | 통과(1회 측정) | [W-024 결과](../work/w-024-role-agent-pilot.md#측정-결과), [원자료](w-024-role-agent-results.json) |

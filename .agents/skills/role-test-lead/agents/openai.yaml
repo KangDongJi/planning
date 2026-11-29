@@ -1,0 +1,4 @@
+interface:
+  display_name: "테스트 팀장 역할"
+  short_description: "배정문만으로 QA 시나리오 작성·검증을 수행하고 요약과 근거 위치로 회신합니다"
+  default_prompt: "$role-test-lead를 사용해 이 배정문의 테스트 팀장 업무를 수행해 주세요."
