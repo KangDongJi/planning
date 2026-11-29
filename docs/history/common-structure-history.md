@@ -96,6 +96,10 @@ PM 팀장(Codex)이 공통 원본과 대상 프로젝트의 배정 안내·여�
 - 2026-11-29 같은 지시에 따라 PM 팀장(Claude Code)이 [W-028](../work/w-028-rules-as-checks.md)에서 문서 규칙의 확인 가능한 항목을 검증기로 옮겼다. 작업 기록과 작업 목록의 상태 일치, W-027 이후 기록의 표준 절, TEST·TR ID 중복과 참조를 검사한다.
 - 2026-11-29 같은 지시에 따라 PM 팀장(Claude Code)이 [W-029](../work/w-029-reply-quality.md)에서 회신 품질 채점 스크립트(`scripts/grade_replies.py`)를 추가하고, 측정 결과에 답변 전문을 저장하게 했다. W-022~W-026 측정 로그를 채점해 경량화 전후로 품질이 떨어지지 않았음을 확인했다.
 - 2026-11-29 같은 지시에 따라 PM 팀장(Claude Code)이 [W-030](../work/w-030-cross-validation-checklist.md)에서 교차 검증 상세 절차(19KB) 앞에 확인 목록(`cross-validation-checklist.md`)을 두고, 역할 문서·라우팅 스킬이 확인 목록을 먼저 가리키게 했다. 상세 원문은 바꾸지 않았다.
+- 2026-11-29 사용자 지시(“4번부터하고, 1번 반영해보자”)에 따라 PM 팀장(Claude Code)이 [W-031](../work/w-031-router-split.md)에서 라우팅 스킬을 사용 갈래별로 나눴다. 배정문 작성·위임은 `references/assignment.md`, 다단계 라우팅 계획은 `references/routing-plan.md`로 문장 그대로 옮겼다. `SKILL.md`(15.9KB → 4.5KB)에는 출력 선택·권한 경계·완료 조건과, 앵커와 배정 검사를 위한 절 제목·양식 링크만 남겼다.
+- 2026-11-29 사용자 지시(“FND-001 수정”)에 따라 PM 팀장(Claude Code)이 [W-032](../work/w-032-delegation-check.md)에서 위임 절차에 수단 확인 단계를, `AGENTS.md`에 다른 팀장 이름을 첫 줄에 쓰는 조건(별도 에이전트의 실제 회신)을 추가했다. 측정 스크립트가 세 도구의 실제 위임을 감지하게 했으며, 그 결과 FND-001의 Codex 부분은 측정 사각지대로 인한 오판으로 정정했다.
+- 2026-11-29 [W-033](../work/w-033-lighter-records.md): 문서 규칙에 변경 종류별 기록 위치를 정했다. 운영 측정은 작업 기록과 `docs/work/data/`에, `docs/test/`에는 제품 QA와 검증기·스크립트 테스트만 둔다.
+- 2026-11-29 [W-034](../work/w-034-doc-rules-split.md): 문서 규칙의 산출물별 규칙·보고서·위키 반영·문서명·추적성·보류·체크리스트를 `apply-document-update/references/`의 두 문서로 문장 그대로 옮겼다. 규칙의 의미는 바꾸지 않았다.
 
 ## README에서 이동한 상세 기록
 

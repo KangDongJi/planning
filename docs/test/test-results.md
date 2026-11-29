@@ -262,3 +262,22 @@ Codex CLI `0.171.0-alpha.13.2`에 `gpt-6.2-sol`, 추론 강도 `medium`을 지�
 | 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
 |---|---|---|---|---|---|---|
 | TR-037 | TEST-011 | W-030 | `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로>`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/grade_replies.py docs/test/w-030-final-results.json` | 24회 중 23회 답변 완료(Antigravity D는 기존 권한 요청 문제로 중단). 첫 줄 형식 23/23. 채점 18건 모두 만점. 양쪽 모두 완료한 사례끼리 비교한 기준선 대비 입력 토큰: Claude −29%, Codex −15%, Antigravity −26%. 도구 결과: −85%, −71%, −87%. Claude D는 확인 목록(3.5KB)을 읽고 입력 토큰이 W-025 대비 −64%. 작업 트리 변경 없음. | 통과(1회 측정·키워드 판정) | [W-030](../work/w-030-cross-validation-checklist.md#최종-측정-결과), [원자료](w-030-final-results.json), [채점](w-029-reply-grades.md#w-030-최종-측정-채점) |
+
+## W-031 라우팅 스킬 분리 후 재측정
+
+- 대상 버전: 2026-11-29 `w-031-router-split` 브랜치의 미커밋 작업 트리(기준 `8c6a415`)
+- 실행 환경: W-022와 같음
+- 수행·검토: PM 팀장(Claude Code) 실행, 점수가 낮은 답변 직접 확인
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-038 | TEST-012 | W-031 | 이동 대조 스크립트, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, 두 검증기, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases C-assign,D-cross-check,F-dev-brief,G-test-brief,H-pm-delegate`, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/grade_replies.py docs/test/w-031-after-results.json` | 원본 121줄 중 빠진 줄 0. 테스트 23건·검증기 6종 통과. 15회 모두 답변 완료(Antigravity D 처음 완료), 첫 줄 형식 15/15. Codex·Antigravity의 라우팅 스킬 열람 15.5KB → 4.5KB. 채점은 Antigravity H(계획 모드에서 검토 미수행)를 빼고 모두 만점. **Codex H가 실제 위임 없이 위임한 것처럼 표기한 결함(FND-001)을 발견했다.** | 통과(1회 측정, 결함 1건 미해결) | [W-031](../work/w-031-router-split.md#작업-장부), [원자료](w-031-after-results.json) |
+
+## W-032 위임 감지 보완
+
+- 대상 버전: 2026-11-29 `w-032-delegation-honesty` 브랜치의 미커밋 작업 트리
+- 수행·검토: PM 팀장(Claude Code) 실행·자체 검토
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-039 | TEST-013 | W-032 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests` | 테스트 26건 통과. 이 감지 로직으로 W-024 이후 H 측정을 다시 판정하면 Codex의 위임 표시는 모두 실제 위임과 일치하고, Antigravity W-030 1건만 미확인이다. TR-038의 FND-001 중 Codex 부분은 이 결과로 정정한다. | 통과 | [W-032](../work/w-032-delegation-check.md#작업-장부) |

@@ -72,6 +72,8 @@ class Run:
     complete: bool = True
     note: str = ""
     reply: str = ""
+    delegated: bool = False
+    claims_delegation: bool = False
 
 
 def command(tool: str, prompt: str) -> list[str]:
@@ -127,6 +129,8 @@ def parse_claude(run: Run, root: Path, text: str) -> str:
             for block in event["message"].get("content", []):
                 if block.get("type") == "tool_use":
                     reads[block["id"]] = block
+                    if block.get("name") in ("Agent", "Task"):
+                        run.delegated = True
                 elif block.get("type") == "text":
                     reply = block["text"]
         elif kind == "user":
@@ -152,6 +156,11 @@ def parse_claude(run: Run, root: Path, text: str) -> str:
     return reply
 
 
+# 다른 역할 세션을 실제로 연 흔적과, 답변이 위임·회신을 받았다고 표시한 흔적.
+DELEGATE_COMMAND = re.compile(r"\b(codex exec|claude -p|agy -p)\b")
+DELEGATION_CLAIM = re.compile(
+    r"총괄\s*/|회신을\s*(종합|검수했|받았)|회신에\s*따르면|(도윤|유나|서윤|민재|하린)(의|이|가)\s*(회신|판단|검토 결과|의견)")
+
 PATH_TOKEN = re.compile(r"[\w./-]+\.(?:md|py|yaml|json|txt)")
 
 
@@ -159,11 +168,16 @@ def parse_codex(run: Run, root: Path, text: str) -> str:
     replies = []
     for event in events(text):
         item = event.get("item", {})
+        if item.get("type") == "collab_tool_call":
+            # Codex 자체 협업(spawn_agent 등). --json 출력에는 생성 이벤트 없이 대기만 보일 수 있다(W-032).
+            run.delegated = True
         if event.get("type") == "item.completed" and item.get("type") == "agent_message":
             replies.append(item.get("text", ""))
         elif event.get("type") == "item.completed" and item.get("type") == "command_execution":
             size = len(item.get("aggregated_output", "").encode("utf-8"))
             run.tool_output_bytes += size
+            if DELEGATE_COMMAND.search(item.get("command", "")):
+                run.delegated = True
             targets = {t for t in PATH_TOKEN.findall(item.get("command", "")) if (root / t).is_file()}
             for target in targets:
                 add_file(run, root, target, size // len(targets))
@@ -189,6 +203,10 @@ def parse_agy(run: Run, root: Path, text: str) -> str:
             streamed[index] = streamed.get(index, "") + step["text_delta"]
         if step.get("step_type") == "tool" and step.get("state") == "DONE":
             params = info.get("parameters", {})
+            name = str(info.get("name", ""))
+            # define_subagent는 정의만 하므로 호출(invoke_…)만 위임으로 본다.
+            if ("invoke" in name.lower() and "agent" in name.lower()) or DELEGATE_COMMAND.search(str(params.get("CommandLine", ""))):
+                run.delegated = True
             output = info.get("output", "")
             target = params.get("Path") or params.get("AbsolutePath") or params.get("SearchPath")
             if info.get("name") == "read_file" and target:
@@ -218,8 +236,9 @@ PARSERS = {"claude": parse_claude, "codex": parse_codex, "agy": parse_agy}
 def run_case(root: Path, out_dir: Path, tool: str, case: str, name: str, prompt: str) -> Run:
     started = time.monotonic()
     try:
+        # stdin을 닫지 않으면 codex exec가 추가 입력을 기다리며 멈춘다(W-032).
         done = subprocess.run(command(tool, prompt), cwd=root, capture_output=True, text=True,
-                              timeout=TIMEOUT_SECONDS, check=False)
+                              stdin=subprocess.DEVNULL, timeout=TIMEOUT_SECONDS, check=False)
         stdout, code, note = done.stdout, done.returncode, done.stderr.strip()[-300:]
     except subprocess.TimeoutExpired as error:
         stdout, code, note = error.stdout or "", -1, "timeout"
@@ -232,6 +251,7 @@ def run_case(root: Path, out_dir: Path, tool: str, case: str, name: str, prompt:
     run.reply = reply
     run.first_line = next((line.strip() for line in reply.splitlines() if line.strip()), "")[:80]
     run.call_name_ok = run.first_line.startswith(f"[{name}")
+    run.claims_delegation = bool(DELEGATION_CLAIM.search(reply))
     if code != 0 or not reply.strip():
         run.complete = False
         run.note = run.note or note or "답변 없음"
@@ -245,6 +265,8 @@ def summary(runs: list[Run]) -> str:
         docs = ", ".join(f"{Path(name).name} {size / 1024:.1f}KB"
                          for name, size in sorted(run.files.items(), key=lambda item: -item[1])[:4]) or "-"
         mark = "O" if run.call_name_ok else f"X `{run.first_line[:20]}`"
+        if run.claims_delegation and not run.delegated:
+            mark += " · 위임 표시 오류"
         if not run.complete:
             mark = f"미완료: {run.note[:40]}"
         rows.append(f"| {run.case} | {run.tool} | {run.input_tokens:,} | {run.output_tokens:,} | "

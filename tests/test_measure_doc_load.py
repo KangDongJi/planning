@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from scripts.grade_replies import grade_results, score
-from scripts.measure_doc_load import Run, parse_agy, parse_claude, parse_codex
+from scripts.measure_doc_load import DELEGATION_CLAIM, Run, parse_agy, parse_claude, parse_codex
 
 
 def jsonl(*events):
@@ -89,6 +89,35 @@ class MeasureDocLoadParserTests(unittest.TestCase):
 
         self.assertFalse(run.complete)
         self.assertIn("답변 전에 중단", run.note)
+
+
+class DelegationCheckTests(unittest.TestCase):
+    def test_claims_are_detected_only_for_reported_delegation(self):
+        for text in ("[지안 총괄 / 도윤 검토]", "도윤에게 맡겨 회신을 받았습니다.", "도윤의 회신을 종합하면", "회신에 따르면"):
+            self.assertTrue(DELEGATION_CLAIM.search(text), text)
+        for text in ("[지안]\n승인해 주시면 회신을 받아 정리하겠습니다.", "맡길 수단이 없어 PM 팀장이 직접 검토했다."):
+            self.assertFalse(DELEGATION_CLAIM.search(text), text)
+
+    def test_actual_delegation_events_per_tool(self):
+        root = Path(".").resolve()
+        claude = Run("claude", "H", 0, 0)
+        parse_claude(claude, root, json.dumps({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "a1", "name": "Agent", "input": {"subagent_type": "dev-lead"}}]}}))
+        codex = Run("codex", "H", 0, 0)
+        parse_codex(codex, root, json.dumps({"type": "item.completed", "item": {
+            "type": "command_execution", "command": "codex exec -s read-only '$role-dev-lead'", "aggregated_output": ""}}))
+        codex_collab = Run("codex", "H", 0, 0)
+        parse_codex(codex_collab, root, json.dumps({"type": "item.completed", "item": {
+            "type": "collab_tool_call", "tool": "wait", "receiver_thread_ids": []}}))
+        self.assertTrue(codex_collab.delegated)
+        agy_define = Run("agy", "H", 0, 0)
+        parse_agy(agy_define, root, json.dumps({"step_update": {"step_index": 1, "state": "DONE", "step_type": "tool",
+                                                                "tool_info": {"name": "define_subagent", "parameters": {}}}}))
+        agy_invoke = Run("agy", "H", 0, 0)
+        parse_agy(agy_invoke, root, json.dumps({"step_update": {"step_index": 1, "state": "DONE", "step_type": "tool",
+                                                                "tool_info": {"name": "invoke_subagent", "parameters": {}}}}))
+        self.assertEqual([True, True, False, True],
+                         [claude.delegated, codex.delegated, agy_define.delegated, agy_invoke.delegated])
 
 
 class GradeRepliesTests(unittest.TestCase):
