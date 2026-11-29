@@ -19,5 +19,6 @@
 | TEST-005 | 단위·측정 실행 | W-022 | Python 3.9 이상, `claude`·`codex`·`agy` CLI | `python3 -m unittest tests.test_measure_doc_load` 실행 후 `python3 scripts/measure_doc_load.py . --out <임시 경로>` 실행 | 파서가 세 도구의 파일·토큰·답변을 추출하고 미완료 실행을 표시한다. 측정 대상 도구는 작업 트리를 바꾸지 않는다. | 통과 · TR-031 |
 | TEST-006 | 시나리오·측정 실행 | W-023 | W-023 작업 트리 | `python3 -m unittest discover -s tests` 실행 후 `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,E-qa` 실행 | 호출명 표 누락·중복이 검사에서 실패한다. A 사례는 역할 문서를 열지 않고 답하며, 완료한 실행의 첫 줄이 `[호출명]` 형식이다. | 통과 · TR-032 |
 | TEST-007 | 시나리오·측정 실행 | W-024 | 역할 스킬 설치 전후 작업 트리 | `python3 -m unittest discover -s tests` 실행 후 설치 전후에 `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases F-dev-brief,G-test-brief,H-pm-delegate` 실행 | 에이전트 정의가 존재하는 역할 스킬 하나만 가리키고 짧은지 검사한다. 배정문을 받은 팀장은 역할 문서를 열지 않는다. PM 위임 결과의 첫 줄이 실제 수행 역할을 표시한다. | 통과 · TR-033 |
+| TEST-008 | 이동 대조·측정 실행 | W-025 | 분리 전 `role-structure.md`(`a980ed2`)와 분리 후 작업 트리 | 분리 전 문서의 비어 있지 않은 줄이 분리 후 역할 문서·참조 문서 2개에 링크 대상을 제외하고 모두 있는지 대조한 뒤, `python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,B-doc-edit,C-assign,D-cross-check,E-qa,H-pm-delegate` 실행 | 빠진 줄과 새로 생긴 문장이 없다. 링크 검사가 통과한다. PM 쪽 사례의 역할 문서 읽기 분량이 줄어든다. | 통과 · TR-034 |
 
 실행 결과와 증거는 [테스트 결과](test-results.md)에 기록한다.

@@ -222,3 +222,13 @@ Codex CLI `0.171.0-alpha.13.2`에 `gpt-6.2-sol`, 추론 강도 `medium`을 지�
 | 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
 |---|---|---|---|---|---|---|
 | TR-033 | TEST-007 | W-024 | `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, 설치 전후 `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases F-dev-brief,G-test-brief,H-pm-delegate` | 테스트 19건 통과. 설치 후 9회 모두 답변 완료, 첫 줄 형식 9/9 준수. 배정문을 받은 팀장은 세 도구 모두 역할 문서를 열지 않았다. Claude PM은 `dev-lead` 에이전트로 실제 위임했다. 작업 트리 변경 없음. | 통과(1회 측정) | [W-024 결과](../work/w-024-role-agent-pilot.md#측정-결과), [원자료](w-024-role-agent-results.json) |
+
+## W-025 역할 문서 분리 후 재측정
+
+- 대상 버전: 2026-11-29 `w-025-role-doc-split` 브랜치의 미커밋 작업 트리(기준 `a980ed2`)
+- 실행 환경: W-022와 같음
+- 수행·검토: PM 팀장(Claude Code) 실행·자체 검토
+
+| 테스트 결과 ID | 테스트 ID | 관련 작업 | 실행 명령 | 실제 결과 | 상태 | 증거 위치 |
+|---|---|---|---|---|---|---|
+| TR-034 | TEST-008 | W-025 | 이동 전후 줄 대조 스크립트, `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests`, 두 검증기, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/measure_doc_load.py . --out <임시 경로> --cases A-simple,B-doc-edit,C-assign,D-cross-check,E-qa,H-pm-delegate` | 원본 296줄 중 빠진 줄 0, 새로 생긴 문장 0(소개 문단 제외). 테스트 19건과 두 검증기 통과. 18회 중 16회 답변 완료, 첫 줄 형식 16/16 준수. Antigravity D·E는 기존과 같은 권한 요청으로 미완료. 작업 트리 변경 없음. | 통과(1회 측정) | [W-025 결과](../work/w-025-role-doc-split.md#측정-결과), [원자료](w-025-after-results.json) |
