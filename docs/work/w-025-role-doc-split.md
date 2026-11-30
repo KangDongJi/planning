@@ -57,7 +57,7 @@ A~E는 W-022 기준선과, H는 W-024 시범 후 값과 비교했다. W-023·W-0
 
 - 문서 상태: 확정
 - 작업 상태: 완료(커밋 대기)
-- 확인: 이동 대조, 테스트 19건, 두 검증기, `git diff --check` 통과. [TR-034](../test/test-results.md#w-025-역할-문서-분리-후-재측정), [원자료](../test/w-025-after-results.json).
+- 확인: 이동 대조, 테스트 19건, 두 검증기, `git diff --check` 통과. [TR-034](../test/test-results.md#w-025-역할-문서-분리-후-재측정), [원자료](data/w-025-after-results.json).
 - 미검증:
   - 반복 측정에 따른 변동 폭
   - 회신 품질

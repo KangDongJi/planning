@@ -41,6 +41,6 @@
 
 - 문서 상태: 확정
 - 작업 상태: 완료
-- 확인: 테스트 26건, 검증기 6종 통과. [TR-039](../test/test-results.md#w-032-위임-감지-보완), [원자료](../test/w-032-after-results.json).
+- 확인: 테스트 26건, 검증기 6종 통과. [TR-039](../test/test-results.md#w-032-위임-감지-보완), [원자료](data/w-032-after-results.json).
 - 미검증: Antigravity의 하위 에이전트 실제 실행, Codex 하위 에이전트의 모델·설정
 - 다음 행동: PM 팀장, W-033 기록 비용 축소 진행

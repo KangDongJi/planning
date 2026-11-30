@@ -105,6 +105,7 @@ PM 팀장(Codex)이 공통 원본과 대상 프로젝트의 배정 안내·여�
 - 2026-11-29 [W-037](../work/w-037-antigravity-subagents.md): Antigravity 작업 공간 플러그인에 역할 하위 에이전트를 정의하고, 위임 절차의 도구별 전달 방법을 실제 확인한 경로로 고쳤다.
 - 2026-11-30 [W-039](../work/w-039-structured-replies.md): 역할 에이전트 회신에 JSON 스키마(`role-reply.schema.json`)를 정하고, PM 팀장의 검수 단계에 `scripts/check_role_reply.py` 검사를 넣었다.
 - 2026-11-30 [W-040](../work/w-040-cross-tool-judge.md): 답변을 쓴 도구와 다른 CLI가 판정 기준표로 채점하는 `scripts/judge_replies.py`를 추가하고 C·D 사례 기준을 정했다.
+- 2026-11-30 [W-041](../work/w-041-freeze-v1.md): 개선 작업을 멈추고 v1으로 고정했다. README에 운영 방침(실제 문제가 있을 때만 수정, 측정 도구는 회귀 확인용)과 보완한 복사 목록을 적고, 측정 원자료를 `docs/work/data/`로 옮겼다.
 
 ## README에서 이동한 상세 기록
 

@@ -52,7 +52,7 @@
 
 - 문서 상태: 확정
 - 작업 상태: 완료(커밋 대기)
-- 확인: 테스트 19건, 두 검증기, `git diff --check` 통과. [TR-033](../test/test-results.md#w-024-역할-에이전트-시범), [원자료](../test/w-024-role-agent-results.json).
+- 확인: 테스트 19건, 두 검증기, `git diff --check` 통과. [TR-033](../test/test-results.md#w-024-역할-에이전트-시범), [원자료](data/w-024-role-agent-results.json).
 - 미검증:
   - 반복 측정에 따른 변동 폭
   - 회신 내용의 품질 비교(이번 측정은 분량·형식만 확인)

@@ -55,6 +55,6 @@ W-025 측정값과 비교했다. 각 1회 측정이다.
 
 - 문서 상태: 확정
 - 작업 상태: 완료(커밋 대기)
-- 확인: 테스트 19건, 두 검증기, `git diff --check` 통과. [TR-035](../test/test-results.md#w-026-간소-경로-재측정), [원자료](../test/w-026-after-results.json).
+- 확인: 테스트 19건, 두 검증기, `git diff --check` 통과. [TR-035](../test/test-results.md#w-026-간소-경로-재측정), [원자료](data/w-026-after-results.json).
 - 미검증: 답변 내용의 정확성(W-029), 반복 측정에 따른 변동 폭.
 - 다음 행동: W-027 상태 기록 표준화.

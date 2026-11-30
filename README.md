@@ -42,7 +42,7 @@ docs/
 
 ## 새 프로젝트에서 사용
 
-1. 새 프로젝트 루트에 `AGENTS.md`, `.agents/skills/`, `docs/planning/`의 3개 공통 문서와 `docs/development/execution-playbook-design.md`를 복사한다. 숨김 폴더 `.agents`, `CLAUDE.md`, `.claude/skills` 상대 링크, `scripts/validate_role_bundle.py`도 포함한다. 링크가 없으면 새 프로젝트 루트에서 만든다.
+1. 새 프로젝트 루트에 `AGENTS.md`, `.agents/skills/`, `docs/planning/`의 3개 공통 문서와 `docs/development/execution-playbook-design.md`를 복사한다. 숨김 폴더 `.agents`(스킬·`plugins/planning-roles/` 역할 하위 에이전트), `CLAUDE.md`, `.claude/skills` 상대 링크, `.claude/agents/` 역할 에이전트 정의, `scripts/validate_role_bundle.py`·`scripts/validate_operating_docs.py`·`scripts/check_role_reply.py`도 포함한다. 측정·채점 도구(`measure_doc_load.py`, `grade_replies.py`, `judge_replies.py`)와 `docs/work/`·`docs/test/`·`docs/history/`의 기록은 이 저장소의 개발용이므로 복사하지 않는다. 링크가 없으면 새 프로젝트 루트에서 만든다.
 
    ```bash
    mkdir -p .claude && ln -s ../.agents/skills .claude/skills
@@ -92,5 +92,14 @@ python3 scripts/validate_operating_docs.py .
 모든 검사가 통과하면 종료 코드 0, 정합성 오류가 있으면 1, 지정한 루트가 없으면 2를 반환한다. 검증기는 파일을 수정하지 않는다. 요구사항과 적용 범위는 [검증기 스펙](docs/development/operating-doc-validator-spec.md)에서 확인한다.
 
 ## 유지 관리
+
+### v1 운영 방침
+
+2026-11-30에 개선 작업을 멈추고 이 구조를 **v1**으로 고정했다. 기준은 [W-041](docs/work/w-041-freeze-v1.md)을 반영한 `main`이다. 그때까지의 측정과 판단 근거는 [W-022~W-040](docs/work/index.md)에 있다.
+
+- 수정은 실제 프로젝트에서 드러난 문제, 도구 정책 변경(스킬·에이전트 경로, CLI 옵션), 승인·보안 규칙의 결함이 있을 때만 한다. 합성 사례만으로 하는 경량화·재구성은 하지 않는다.
+- 측정·채점 도구는 구조를 크게 바꾼 뒤 회귀를 확인할 때만 쓴다. 판단·탐색이 많은 사례(C·D·E·H)는 실행마다 12~24% 흔들리므로 3회 이상 반복한 평균으로 비교한다([W-038](docs/work/w-038-repeat-measurement.md)). 품질은 다른 CLI의 판정([W-040](docs/work/w-040-cross-tool-judge.md))으로 본다.
+- 변경할 때마다 검증기 두 개와 단위 테스트를 실행한다: `python3 scripts/validate_operating_docs.py .`, `python3 -m unittest discover -s tests`.
+
 
 현재 기준은 [위키 인덱스](docs/wiki/index.md)와 이 README에서 연결된 운영 문서에서 확인한다. 사용자가 과거 변경 경위를 요청한 경우에만 [공통 구조 변경 이력](docs/history/common-structure-history.md)에서 해당 범위를 확인한다. 다른 프로젝트에는 현재 기준과 빈 위키·작업 기록만 적용하며 이 저장소의 승인·작업·검증 이력을 복사하지 않는다.
